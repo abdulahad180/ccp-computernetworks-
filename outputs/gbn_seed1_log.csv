@@ -1,0 +1,129 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,[0..3] next=1,packet #0
+0.0,SENDER,SEND,1,,[0..3] next=2,packet #1
+0.0,SENDER,SEND,2,,[0..3] next=3,packet #2
+0.0,SENDER,SEND,3,,[0..3] next=4,packet #3
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+58.16,RECEIVER,ACK,,0,expect 1,cumulative ACK
+66.32,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+66.32,RECEIVER,ACK,,1,expect 2,cumulative ACK
+74.48,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+74.48,RECEIVER,ACK,,2,expect 3,cumulative ACK
+82.64,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+82.64,RECEIVER,ACK,,3,expect 4,cumulative ACK
+108.32,SENDER,RECV,,0,[1..4] next=4,"cumulative ACK, window slides"
+108.32,SENDER,SEND,4,,[1..4] next=5,packet #4
+116.48,SENDER,RECV,,1,[2..5] next=5,"cumulative ACK, window slides"
+116.48,SENDER,SEND,5,,[2..5] next=6,packet #5
+124.64,SENDER,RECV,,2,[3..6] next=6,"cumulative ACK, window slides"
+124.64,SENDER,SEND,6,,[3..6] next=7,packet #6
+132.8,SENDER,RECV,,3,[4..7] next=7,"cumulative ACK, window slides"
+132.8,SENDER,SEND,7,,[4..7] next=8,packet #7
+166.48,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+166.48,RECEIVER,ACK,,4,expect 5,cumulative ACK
+174.64,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+174.64,RECEIVER,ACK,,5,expect 6,cumulative ACK
+182.8,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+182.8,RECEIVER,ACK,,6,expect 7,cumulative ACK
+190.96,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+190.96,RECEIVER,ACK,,7,expect 0,cumulative ACK
+216.64,SENDER,RECV,,4,[5..8] next=8,"cumulative ACK, window slides"
+216.64,SENDER,SEND,0,,[5..8] next=9,packet #8
+216.64,NETWORK,DROP,0,0,,pkt 0: lost in channel
+224.8,SENDER,RECV,,5,[6..9] next=9,"cumulative ACK, window slides"
+224.8,SENDER,SEND,1,,[6..9] next=10,packet #9
+232.96,SENDER,RECV,,6,[7..10] next=10,"cumulative ACK, window slides"
+232.96,SENDER,SEND,2,,[7..10] next=11,packet #10
+241.12,SENDER,RECV,,7,[8..11] next=11,"cumulative ACK, window slides"
+241.12,SENDER,SEND,3,,[8..11] next=12,packet #11
+282.96,RECEIVER,DROP,1,,expect 0,"out of order, discarded"
+282.96,RECEIVER,ACK,,7,expect 0,cumulative ACK
+291.12,RECEIVER,DROP,2,,expect 0,"out of order, discarded"
+291.12,RECEIVER,ACK,,7,expect 0,cumulative ACK
+299.28,RECEIVER,DROP,3,,expect 0,"out of order, discarded"
+299.28,RECEIVER,ACK,,7,expect 0,cumulative ACK
+333.12,SENDER,RECV,,7,[8..11] next=12,duplicate ACK ignored
+341.28,SENDER,RECV,,7,[8..11] next=12,duplicate ACK ignored
+349.44,SENDER,RECV,,7,[8..11] next=12,duplicate ACK ignored
+452.32,SENDER,TIMEOUT,0,,[8..11] next=12,"go back to #8, resend 4 packet(s)"
+452.32,SENDER,RETRANSMIT,0,,[8..11] next=12,packet #8
+452.32,SENDER,RETRANSMIT,1,,[8..11] next=12,packet #9
+452.32,SENDER,RETRANSMIT,2,,[8..11] next=12,packet #10
+452.32,SENDER,RETRANSMIT,3,,[8..11] next=12,packet #11
+510.48,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+510.48,RECEIVER,ACK,,0,expect 1,cumulative ACK
+510.48,NETWORK,CORRUPT,0,0,,ACK 0: bit error injected
+518.64,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+518.64,RECEIVER,ACK,,1,expect 2,cumulative ACK
+526.8,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+526.8,RECEIVER,ACK,,2,expect 3,cumulative ACK
+534.96,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+534.96,RECEIVER,ACK,,3,expect 4,cumulative ACK
+560.64,SENDER,DROP,,8,[8..11] next=12,corrupted ACK ignored
+568.8,SENDER,RECV,,1,[10..13] next=12,"cumulative ACK, window slides"
+568.8,SENDER,SEND,4,,[10..13] next=13,packet #12
+568.8,NETWORK,CORRUPT,4,0,,pkt 4: bit error injected
+568.8,SENDER,SEND,5,,[10..13] next=14,packet #13
+576.96,SENDER,RECV,,2,[11..14] next=14,"cumulative ACK, window slides"
+576.96,SENDER,SEND,6,,[11..14] next=15,packet #14
+576.96,NETWORK,CORRUPT,6,0,,pkt 6: bit error injected
+585.12,SENDER,RECV,,3,[12..15] next=15,"cumulative ACK, window slides"
+585.12,SENDER,SEND,7,,[12..15] next=16,packet #15
+626.96,RECEIVER,DROP,4,,expect 4,checksum error
+626.96,RECEIVER,ACK,,3,expect 4,cumulative ACK
+635.12,RECEIVER,DROP,5,,expect 4,"out of order, discarded"
+635.12,RECEIVER,ACK,,3,expect 4,cumulative ACK
+643.28,RECEIVER,DROP,6,,expect 4,checksum error
+643.28,RECEIVER,ACK,,3,expect 4,cumulative ACK
+651.44,RECEIVER,DROP,7,,expect 4,"out of order, discarded"
+651.44,RECEIVER,ACK,,3,expect 4,cumulative ACK
+677.12,SENDER,RECV,,3,[12..15] next=16,duplicate ACK ignored
+685.28,SENDER,RECV,,3,[12..15] next=16,duplicate ACK ignored
+693.44,SENDER,RECV,,3,[12..15] next=16,duplicate ACK ignored
+701.6,SENDER,RECV,,3,[12..15] next=16,duplicate ACK ignored
+796.32,SENDER,TIMEOUT,4,,[12..15] next=16,"go back to #12, resend 4 packet(s)"
+796.32,SENDER,RETRANSMIT,4,,[12..15] next=16,packet #12
+796.32,SENDER,RETRANSMIT,5,,[12..15] next=16,packet #13
+796.32,SENDER,RETRANSMIT,6,,[12..15] next=16,packet #14
+796.32,SENDER,RETRANSMIT,7,,[12..15] next=16,packet #15
+854.48,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+854.48,RECEIVER,ACK,,4,expect 5,cumulative ACK
+854.48,NETWORK,CORRUPT,0,4,,ACK 4: bit error injected
+862.64,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+862.64,RECEIVER,ACK,,5,expect 6,cumulative ACK
+870.8,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+870.8,RECEIVER,ACK,,6,expect 7,cumulative ACK
+878.96,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+878.96,RECEIVER,ACK,,7,expect 0,cumulative ACK
+904.64,SENDER,DROP,,5,[12..15] next=16,corrupted ACK ignored
+912.8,SENDER,RECV,,5,[14..17] next=16,"cumulative ACK, window slides"
+912.8,SENDER,SEND,0,,[14..17] next=17,packet #16
+912.8,SENDER,SEND,1,,[14..17] next=18,packet #17
+912.8,NETWORK,DROP,1,0,,pkt 1: lost in channel
+920.96,SENDER,RECV,,6,[15..18] next=18,"cumulative ACK, window slides"
+920.96,SENDER,SEND,2,,[15..18] next=19,packet #18
+929.12,SENDER,RECV,,7,[16..19] next=19,"cumulative ACK, window slides"
+929.12,SENDER,SEND,3,,[16..19] next=20,packet #19
+970.96,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+970.96,RECEIVER,ACK,,0,expect 1,cumulative ACK
+987.28,RECEIVER,DROP,2,,expect 1,"out of order, discarded"
+987.28,RECEIVER,ACK,,0,expect 1,cumulative ACK
+987.28,NETWORK,CORRUPT,0,0,,ACK 0: bit error injected
+995.44,RECEIVER,DROP,3,,expect 1,"out of order, discarded"
+995.44,RECEIVER,ACK,,0,expect 1,cumulative ACK
+995.44,NETWORK,DROP,0,0,,ACK 0: lost in channel
+1021.12,SENDER,RECV,,0,[17..19] next=20,"cumulative ACK, window slides"
+1037.44,SENDER,DROP,,2,[17..19] next=20,corrupted ACK ignored
+1232.32,SENDER,TIMEOUT,1,,[17..19] next=20,"go back to #17, resend 3 packet(s)"
+1232.32,SENDER,RETRANSMIT,1,,[17..19] next=20,packet #17
+1232.32,SENDER,RETRANSMIT,2,,[17..19] next=20,packet #18
+1232.32,SENDER,RETRANSMIT,3,,[17..19] next=20,packet #19
+1290.48,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+1290.48,RECEIVER,ACK,,1,expect 2,cumulative ACK
+1298.64,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+1298.64,RECEIVER,ACK,,2,expect 3,cumulative ACK
+1306.8,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+1306.8,RECEIVER,ACK,,3,expect 4,cumulative ACK
+1340.64,SENDER,RECV,,1,[18..19] next=20,"cumulative ACK, window slides"
+1348.8,SENDER,RECV,,2,[19..19] next=20,"cumulative ACK, window slides"
+1356.96,SENDER,RECV,,3,done,"cumulative ACK, window slides"

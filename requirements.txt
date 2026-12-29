@@ -1,0 +1,5 @@
+matplotlib>=3.8
+streamlit>=1.40
+python-docx>=1.1
+# only needed to retake the dashboard screenshots:
+playwright>=1.40

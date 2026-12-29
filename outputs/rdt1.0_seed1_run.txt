@@ -1,0 +1,81 @@
+=== RDT 1.0: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 channel is assumed perfect                  ------->
+      0.0  SEND seq=1 channel is assumed perfect                  ------->
+      0.0  SEND seq=2 channel is assumed perfect                  ------->
+      0.0  SEND seq=3 channel is assumed perfect                  ------->
+      0.0  SEND seq=4 channel is assumed perfect                  ------->
+      0.0  SEND seq=5 channel is assumed perfect                  ------->
+      0.0  SEND seq=6 channel is assumed perfect                  ------->
+      0.0  SEND seq=7 channel is assumed perfect                  ------->
+      0.0  SEND seq=8 channel is assumed perfect                  ------->
+      0.0  SEND seq=9 channel is assumed perfect                  ------->
+      0.0  SEND seq=10 channel is assumed perfect                 ------->
+      0.0  SEND seq=11 channel is assumed perfect                 ------->
+      0.0  SEND seq=12 channel is assumed perfect                 ------->
+      0.0  SEND seq=13 channel is assumed perfect                 ------->
+      0.0  SEND seq=14 channel is assumed perfect                 ------->
+      0.0  SEND seq=15 channel is assumed perfect                 ------->
+      0.0  SEND seq=16 channel is assumed perfect                 ------->
+      0.0                                                            --X    DROP: pkt 16: lost in channel
+      0.0  SEND seq=17 channel is assumed perfect                 ------->
+      0.0  SEND seq=18 channel is assumed perfect                 ------->
+      0.0  SEND seq=19 channel is assumed perfect                 ------->
+     58.2                                                                   RECV seq=0 no checksum check in RDT 1.0
+     58.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     66.3                                                                   RECV seq=1 no checksum check in RDT 1.0
+     66.3                                                                   DELIVER seq=1 1000 bytes to process on port 80
+     74.5                                                                   RECV seq=2 no checksum check in RDT 1.0
+     74.5                                                                   DELIVER seq=2 1000 bytes to process on port 80
+     82.6                                                                   RECV seq=3 no checksum check in RDT 1.0
+     82.6                                                                   DELIVER seq=3 1000 bytes to process on port 80
+     90.8                                                                   RECV seq=4 no checksum check in RDT 1.0
+     90.8                                                                   DELIVER seq=4 1000 bytes to process on port 80
+     99.0                                                                   RECV seq=5 no checksum check in RDT 1.0
+     99.0                                                                   DELIVER seq=5 1000 bytes to process on port 80
+    107.1                                                                   RECV seq=6 no checksum check in RDT 1.0
+    107.1                                                                   DELIVER seq=6 1000 bytes to process on port 80
+    115.3                                                                   RECV seq=7 no checksum check in RDT 1.0
+    115.3                                                                   DELIVER seq=7 1000 bytes to process on port 80
+    123.4                                                                   RECV seq=8 no checksum check in RDT 1.0
+    123.4                                                                   DELIVER seq=8 1000 bytes to process on port 80
+    131.6                                                                   RECV seq=9 no checksum check in RDT 1.0
+    131.6                                                                   DELIVER seq=9 1000 bytes to process on port 80
+    139.8                                                                   RECV seq=10 no checksum check in RDT 1.0
+    139.8                                                                   DELIVER seq=10 1000 bytes to process on port 80
+    147.9                                                                   RECV seq=11 no checksum check in RDT 1.0
+    147.9                                                                   DELIVER seq=11 1000 bytes to process on port 80
+    156.1                                                                   RECV seq=12 no checksum check in RDT 1.0
+    156.1                                                                   DELIVER seq=12 1000 bytes to process on port 80
+    164.2                                                                   RECV seq=13 no checksum check in RDT 1.0
+    164.2                                                                   DELIVER seq=13 1000 bytes to process on port 80
+    172.4                                                                   RECV seq=14 no checksum check in RDT 1.0
+    172.4                                                                   DELIVER seq=14 1000 bytes to process on port 80
+    180.6                                                                   RECV seq=15 no checksum check in RDT 1.0
+    180.6                                                                   DELIVER seq=15 1000 bytes to process on port 80
+    196.9                                                                   RECV seq=17 no checksum check in RDT 1.0
+    196.9                                                                   DELIVER seq=17 1000 bytes to process on port 80
+    205.0                                                                   RECV seq=18 no checksum check in RDT 1.0
+    205.0                                                                   DELIVER seq=18 1000 bytes to process on port 80
+    213.2                                                                   RECV seq=19 no checksum check in RDT 1.0
+    213.2                                                                   DELIVER seq=19 1000 bytes to process on port 80
+
+METRICS
+  Protocol                       : RDT 1.0
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 20
+  Segments delivered             : 19
+  Retransmissions                : 0
+  Control segments sent          : 0
+  Lost / queue drop / corrupted  : 1 / 0 / 0
+  Receiver buffer drops          : 0
+  Loss rate                      : 5.0%
+  Completion time                : 213.2 ms (simulated)
+  Throughput                     : 712.9 kbit/s
+  Efficiency (useful/sent)       : 95.0%
+  Delivery ratio                 : 95.0%
+  Received data == sent data     : NO

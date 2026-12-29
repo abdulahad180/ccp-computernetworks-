@@ -1,0 +1,60 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,1,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,2,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,3,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,4,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,5,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,6,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,7,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,8,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,9,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,10,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,11,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,12,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,13,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,14,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,15,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,16,,,"1000 bytes, no connection, no ACK expected"
+0.0,NETWORK,DROP,16,0,,pkt 16: lost in channel
+0.0,SENDER,SEND,17,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,18,,,"1000 bytes, no connection, no ACK expected"
+0.0,SENDER,SEND,19,,,"1000 bytes, no connection, no ACK expected"
+58.064,RECEIVER,RECV,0,,,checksum ok
+58.064,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+66.128,RECEIVER,RECV,1,,,checksum ok
+66.128,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+74.192,RECEIVER,RECV,2,,,checksum ok
+74.192,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+82.256,RECEIVER,RECV,3,,,checksum ok
+82.256,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+90.32,RECEIVER,RECV,4,,,checksum ok
+90.32,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+98.384,RECEIVER,RECV,5,,,checksum ok
+98.384,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+106.448,RECEIVER,RECV,6,,,checksum ok
+106.448,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+114.512,RECEIVER,RECV,7,,,checksum ok
+114.512,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+122.576,RECEIVER,RECV,8,,,checksum ok
+122.576,RECEIVER,DELIVER,8,,,1000 bytes to process on port 80
+130.64,RECEIVER,RECV,9,,,checksum ok
+130.64,RECEIVER,DELIVER,9,,,1000 bytes to process on port 80
+138.704,RECEIVER,RECV,10,,,checksum ok
+138.704,RECEIVER,DELIVER,10,,,1000 bytes to process on port 80
+146.768,RECEIVER,RECV,11,,,checksum ok
+146.768,RECEIVER,DELIVER,11,,,1000 bytes to process on port 80
+154.832,RECEIVER,RECV,12,,,checksum ok
+154.832,RECEIVER,DELIVER,12,,,1000 bytes to process on port 80
+162.896,RECEIVER,RECV,13,,,checksum ok
+162.896,RECEIVER,DELIVER,13,,,1000 bytes to process on port 80
+170.96,RECEIVER,RECV,14,,,checksum ok
+170.96,RECEIVER,DELIVER,14,,,1000 bytes to process on port 80
+179.024,RECEIVER,RECV,15,,,checksum ok
+179.024,RECEIVER,DELIVER,15,,,1000 bytes to process on port 80
+195.152,RECEIVER,RECV,17,,,checksum ok
+195.152,RECEIVER,DELIVER,17,,,1000 bytes to process on port 80
+203.216,RECEIVER,RECV,18,,,checksum ok
+203.216,RECEIVER,DELIVER,18,,,1000 bytes to process on port 80
+211.28,RECEIVER,RECV,19,,,checksum ok
+211.28,RECEIVER,DELIVER,19,,,1000 bytes to process on port 80

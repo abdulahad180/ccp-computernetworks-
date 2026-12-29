@@ -1,0 +1,52 @@
+=== RDT 3.0: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 6000 bytes / MSS 1000 = 6 segments
+Channel: loss=20% corrupt=0% ack-loss=20% ack-corrupt=0% delay=50ms jitter=0ms capacity=unlimited seed=3
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 packet 1/6                                  ------->
+      0.0                                                            --X    DROP: pkt 0: lost in channel
+    174.5  TIMEOUT seq=0 no ACK within 174 ms                     
+    174.5  RETRANSMIT seq=0 packet 1/6                            ------->
+    232.6                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    232.6                                                         <-------  ACK ack=0 received correctly
+    282.8  RECV ack=0 packet 1/6                                  
+    282.8  SEND seq=1 packet 2/6                                  ------->
+    282.8                                                            --X    DROP: pkt 1: lost in channel
+    457.3  TIMEOUT seq=1 no ACK within 174 ms                     
+    457.3  RETRANSMIT seq=1 packet 2/6                            ------->
+    515.4                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    515.4                                                         <-------  ACK ack=1 received correctly
+    565.6  RECV ack=1 packet 2/6                                  
+    565.6  SEND seq=0 packet 3/6                                  ------->
+    623.8                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    623.8                                                         <-------  ACK ack=0 received correctly
+    673.9  RECV ack=0 packet 3/6                                  
+    673.9  SEND seq=1 packet 4/6                                  ------->
+    732.1                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    732.1                                                         <-------  ACK ack=1 received correctly
+    782.2  RECV ack=1 packet 4/6                                  
+    782.2  SEND seq=0 packet 5/6                                  ------->
+    840.4                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    840.4                                                         <-------  ACK ack=0 received correctly
+    890.6  RECV ack=0 packet 5/6                                  
+    890.6  SEND seq=1 packet 6/6                                  ------->
+    948.7                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    948.7                                                         <-------  ACK ack=1 received correctly
+    998.9  RECV ack=1 packet 6/6                                  
+
+METRICS
+  Protocol                       : RDT 3.0
+  Message                        : 6000 bytes in 6 segments
+  Data segments sent             : 8
+  Segments delivered             : 6
+  Retransmissions                : 2
+  Control segments sent          : 6
+  Lost / queue drop / corrupted  : 2 / 0 / 0
+  Receiver buffer drops          : 0
+  Loss rate                      : 25.0%
+  Completion time                : 948.7 ms (simulated)
+  Throughput                     : 50.6 kbit/s
+  Efficiency (useful/sent)       : 75.0%
+  Delivery ratio                 : 100.0%
+  Received data == sent data     : YES

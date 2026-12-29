@@ -1,0 +1,57 @@
+=== RDT 2.0: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 packet 1/20                                 ------->
+     58.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     58.2                                                         <-------  ACK ack=0 received correctly
+    108.3  RECV ack=0 packet 1/20                                 
+    108.3  SEND seq=0 packet 2/20                                 ------->
+    166.5                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    166.5                                                         <-------  ACK ack=0 received correctly
+    216.6  RECV ack=0 packet 2/20                                 
+    216.6  SEND seq=0 packet 3/20                                 ------->
+    274.8                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    274.8                                                         <-------  ACK ack=0 received correctly
+    325.0  RECV ack=0 packet 3/20                                 
+    325.0  SEND seq=0 packet 4/20                                 ------->
+    383.1                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    383.1                                                         <-------  ACK ack=0 received correctly
+    433.3  RECV ack=0 packet 4/20                                 
+    433.3  SEND seq=0 packet 5/20                                 ------->
+    491.4                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    491.4                                                         <-------  ACK ack=0 received correctly
+    541.6  RECV ack=0 packet 5/20                                 
+    541.6  SEND seq=0 packet 6/20                                 ------->
+    599.8                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    599.8                                                         <-------  ACK ack=0 received correctly
+    649.9  RECV ack=0 packet 6/20                                 
+    649.9  SEND seq=0 packet 7/20                                 ------->
+    708.1                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    708.1                                                         <-------  ACK ack=0 received correctly
+    758.2  RECV ack=0 packet 7/20                                 
+    758.2  SEND seq=0 packet 8/20                                 ------->
+    816.4                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    816.4                                                         <-------  ACK ack=0 received correctly
+    866.6  RECV ack=0 packet 8/20                                 
+    866.6  SEND seq=0 packet 9/20                                 ------->
+    866.6                                                            --X    DROP: pkt 0: lost in channel
+
+METRICS
+  Protocol                       : RDT 2.0
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 9
+  Segments delivered             : 8
+  Retransmissions                : 0
+  Control segments sent          : 8
+  Lost / queue drop / corrupted  : 1 / 0 / 0
+  Receiver buffer drops          : 0
+  Loss rate                      : 11.1%
+  Completion time                : 816.4 ms (simulated)
+  Throughput                     : 78.4 kbit/s
+  Efficiency (useful/sent)       : 88.9%
+  Delivery ratio                 : 40.0%
+  Received data == sent data     : NO
+  NOTE: STALLED: RDT 2.0 waits forever because it has no timer to recover from a lost packet or ACK.

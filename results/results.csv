@@ -1,0 +1,21 @@
+scenario,description,protocol,segments_sent,segments_delivered,retransmissions,lost,overflow,corrupted,buffer_drops,loss_rate,completion_ms,throughput_kbps,efficiency,delivery_ratio,intact_runs
+A,ideal channel,UDP,40,40,0,0,0,0,0,0.0,372.56,858.9221,1.0,1.0,5/5
+A,ideal channel,RDT 3.0,40,40,0,0,0,0,0,0.0,4282.64,74.7203,1.0,1.0,5/5
+A,ideal channel,Go-Back-N,40,40,0,0,0,0,0,0.0,548.56,583.3455,1.0,1.0,5/5
+A,ideal channel,Selective Repeat,40,40,0,0,0,0,0,0.0,548.56,583.3455,1.0,1.0,5/5
+A,ideal channel,TCP,40,40,0,0,0,0,0,0.0,865.68,369.6516,1.0,1.0,5/5
+B,10% loss + 5% corruption,UDP,40,34.8,0,3.4,0,1.8,0,0.085,370.9472,750.3976,0.87,0.87,0/5
+B,10% loss + 5% corruption,RDT 3.0,48.6,40,8.6,4.4,0,3,0,0.0896,5783.168,55.4679,0.824,1.0,5/5
+B,10% loss + 5% corruption,Go-Back-N,91.6,40,51.6,8.4,0,4.4,0,0.0916,2927.888,118.3257,0.4544,1.0,5/5
+B,10% loss + 5% corruption,Selective Repeat,49.6,40,9.6,4.6,0,3,0,0.092,1670.512,202.4041,0.8076,1.0,5/5
+B,10% loss + 5% corruption,TCP,46,40,6,3.8,0,1.2,0,0.0811,3131.312,124.6786,0.8732,1.0,5/5
+C,20% ACK loss + high delay,UDP,40,40,0,0,0,0,0,0.0,522.56,612.3699,1.0,1.0,5/5
+C,20% ACK loss + high delay,RDT 3.0,50.6,40,10.6,0,0,0,0,0.0,22502.336,14.2661,0.7915,1.0,5/5
+C,20% ACK loss + high delay,Go-Back-N,41,40,1,0,0,0,0,0.0,2205.632,145.7073,0.9761,1.0,5/5
+C,20% ACK loss + high delay,Selective Repeat,51.6,40,11.6,0,0,0,0,0.0,5006.944,67.2598,0.7784,1.0,5/5
+C,20% ACK loss + high delay,TCP,40.6,40,0.6,0,0,0,0,0.0,3925.856,87.3494,0.9854,1.0,5/5
+D,small buffer + limited capacity,UDP,40,12,0,0,22,0,6,0.55,558.064,172.0233,0.3,0.3,0/5
+D,small buffer + limited capacity,RDT 3.0,40,40,0,0,0,0,0,0.0,5122.64,62.4678,1.0,1.0,5/5
+D,small buffer + limited capacity,Go-Back-N,108,40,68,0,27,0,0,0.25,5084.48,62.9366,0.3704,1.0,5/5
+D,small buffer + limited capacity,Selective Repeat,106,40,66,0,7,0,59,0.066,5525.36,57.9148,0.3774,1.0,5/5
+D,small buffer + limited capacity,TCP,40,40,0,0,0,0,0,0.0,2816.88,113.6009,1.0,1.0,5/5

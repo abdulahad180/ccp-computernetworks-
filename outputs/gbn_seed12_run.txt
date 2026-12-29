@@ -1,0 +1,72 @@
+=== Go-Back-N: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 8000 bytes / MSS 1000 = 8 segments
+Channel: loss=15% corrupt=0% ack-loss=10% ack-corrupt=0% delay=40ms jitter=0ms capacity=unlimited seed=12
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 [0..3] next=1                               ------->
+      0.0  SEND seq=1 [0..3] next=2                               ------->
+      0.0  SEND seq=2 [0..3] next=3                               ------->
+      0.0                                                            --X    DROP: pkt 2: lost in channel
+      0.0  SEND seq=3 [0..3] next=4                               ------->
+     48.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     48.2                                                         <-------  ACK ack=0 [expect 1] cumulative ACK
+     56.3                                                                   DELIVER seq=1 1000 bytes to process on port 80
+     56.3                                                         <-------  ACK ack=1 [expect 2] cumulative ACK
+     72.6                                                                   DROP seq=3 [expect 2] out of order, discarded
+     72.6                                                         <-------  ACK ack=1 [expect 2] cumulative ACK
+     88.3  RECV ack=0 [1..4] next=4                               
+     88.3  SEND seq=4 [1..4] next=5                               ------->
+     96.5  RECV ack=1 [2..5] next=5                               
+     96.5  SEND seq=5 [2..5] next=6                               ------->
+     96.5                                                            --X    DROP: pkt 5: lost in channel
+    112.8  RECV ack=1 [2..5] next=6                               
+    136.5                                                                   DROP seq=4 [expect 2] out of order, discarded
+    136.5                                                         <-------  ACK ack=1 [expect 2] cumulative ACK
+    176.6  RECV ack=1 [2..5] next=6                               
+    277.7  TIMEOUT seq=2 go back to #2, resend 4 packet(s)        
+    277.7  RETRANSMIT seq=2 [2..5] next=6                         ------->
+    277.7  RETRANSMIT seq=3 [2..5] next=6                         ------->
+    277.7  RETRANSMIT seq=4 [2..5] next=6                         ------->
+    277.7  RETRANSMIT seq=5 [2..5] next=6                         ------->
+    325.8                                                                   DELIVER seq=2 1000 bytes to process on port 80
+    325.8                                                         <-------  ACK ack=2 [expect 3] cumulative ACK
+    334.0                                                                   DELIVER seq=3 1000 bytes to process on port 80
+    334.0                                                         <-------  ACK ack=3 [expect 4] cumulative ACK
+    342.2                                                                   DELIVER seq=4 1000 bytes to process on port 80
+    342.2                                                         <-------  ACK ack=4 [expect 5] cumulative ACK
+    350.3                                                                   DELIVER seq=5 1000 bytes to process on port 80
+    350.3                                                         <-------  ACK ack=5 [expect 6] cumulative ACK
+    366.0  RECV ack=2 [3..6] next=6                               
+    366.0  SEND seq=6 [3..6] next=7                               ------->
+    374.2  RECV ack=3 [4..7] next=7                               
+    374.2  SEND seq=7 [4..7] next=8                               ------->
+    382.3  RECV ack=4 [5..7] next=8                               
+    390.5  RECV ack=5 [6..7] next=8                               
+    414.2                                                                   DELIVER seq=6 1000 bytes to process on port 80
+    414.2                                                         <-------  ACK ack=6 [expect 7] cumulative ACK
+    422.3                                                                   DELIVER seq=7 1000 bytes to process on port 80
+    422.3                                                         <-------  ACK ack=7 [expect 0] cumulative ACK
+    422.3                                                            --X    DROP: ACK 7: lost in channel
+    454.3  RECV ack=6 [7..7] next=8                               
+    635.5  TIMEOUT seq=7 go back to #7, resend 1 packet(s)        
+    635.5  RETRANSMIT seq=7 [7..7] next=8                         ------->
+    683.7                                                                   DROP seq=7 [expect 0] out of order, discarded
+    683.7                                                         <-------  ACK ack=7 [expect 0] cumulative ACK
+    723.8  RECV ack=7 done                                        
+
+METRICS
+  Protocol                       : Go-Back-N
+  Message                        : 8000 bytes in 8 segments
+  Data segments sent             : 13
+  Segments delivered             : 8
+  Retransmissions                : 5
+  Control segments sent          : 11
+  Lost / queue drop / corrupted  : 2 / 0 / 0
+  Receiver buffer drops          : 0
+  Loss rate                      : 15.4%
+  Completion time                : 422.3 ms (simulated)
+  Throughput                     : 151.5 kbit/s
+  Efficiency (useful/sent)       : 61.5%
+  Delivery ratio                 : 100.0%
+  Received data == sent data     : YES

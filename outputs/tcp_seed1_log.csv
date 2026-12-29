@@ -1,0 +1,127 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,7811,0,SYN_SENT,SYN
+50.16,RECEIVER,RECV,7811,,SYN_RCVD,SYN
+50.16,RECEIVER,SEND,,7812,rwnd=65535 bytes,SYN+ACK
+100.32,SENDER,RECV,6880,7812,ESTABLISHED,"SYN+ACK, connection established"
+100.32,SENDER,SEND,7812,6881,ESTABLISHED,ACK (handshake)
+100.32,SENDER,SEND,7812,,cwnd=1.0 ssth=8.0 rwnd=65.5 SS,bytes 0..999
+150.48,RECEIVER,RECV,7812,6881,ESTABLISHED,handshake complete
+158.64,RECEIVER,DELIVER,7812,,,1000 bytes to process on port 80
+158.64,RECEIVER,ACK,,8812,rwnd=65535 bytes,cumulative ACK
+208.8,SENDER,RECV,,8812,cwnd=2.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+208.8,SENDER,SEND,8812,,cwnd=2.0 ssth=8.0 rwnd=65.5 SS,bytes 1000..1999
+208.8,SENDER,SEND,9812,,cwnd=2.0 ssth=8.0 rwnd=65.5 SS,bytes 2000..2999
+266.96,RECEIVER,DELIVER,8812,,,1000 bytes to process on port 80
+266.96,RECEIVER,ACK,,9812,rwnd=65535 bytes,cumulative ACK
+275.12,RECEIVER,DELIVER,9812,,,1000 bytes to process on port 80
+275.12,RECEIVER,ACK,,10812,rwnd=65535 bytes,cumulative ACK
+317.12,SENDER,RECV,,9812,cwnd=3.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+317.12,SENDER,SEND,10812,,cwnd=3.0 ssth=8.0 rwnd=65.5 SS,bytes 3000..3999
+317.12,SENDER,SEND,11812,,cwnd=3.0 ssth=8.0 rwnd=65.5 SS,bytes 4000..4999
+325.28,SENDER,RECV,,10812,cwnd=4.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+325.28,SENDER,SEND,12812,,cwnd=4.0 ssth=8.0 rwnd=65.5 SS,bytes 5000..5999
+325.28,SENDER,SEND,13812,,cwnd=4.0 ssth=8.0 rwnd=65.5 SS,bytes 6000..6999
+375.28,RECEIVER,DELIVER,10812,,,1000 bytes to process on port 80
+375.28,RECEIVER,ACK,,11812,rwnd=65535 bytes,cumulative ACK
+383.44,RECEIVER,DELIVER,11812,,,1000 bytes to process on port 80
+383.44,RECEIVER,ACK,,12812,rwnd=65535 bytes,cumulative ACK
+391.6,RECEIVER,DELIVER,12812,,,1000 bytes to process on port 80
+391.6,RECEIVER,ACK,,13812,rwnd=65535 bytes,cumulative ACK
+399.76,RECEIVER,DELIVER,13812,,,1000 bytes to process on port 80
+399.76,RECEIVER,ACK,,14812,rwnd=65535 bytes,cumulative ACK
+399.76,NETWORK,DROP,6881,14812,,ACK 14812: lost in channel
+425.44,SENDER,RECV,,11812,cwnd=5.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+425.44,SENDER,SEND,14812,,cwnd=5.0 ssth=8.0 rwnd=65.5 SS,bytes 7000..7999
+425.44,SENDER,SEND,15812,,cwnd=5.0 ssth=8.0 rwnd=65.5 SS,bytes 8000..8999
+433.6,SENDER,RECV,,12812,cwnd=6.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+433.6,SENDER,SEND,16812,,cwnd=6.0 ssth=8.0 rwnd=65.5 SS,bytes 9000..9999
+433.6,SENDER,SEND,17812,,cwnd=6.0 ssth=8.0 rwnd=65.5 SS,bytes 10000..10999
+441.76,SENDER,RECV,,13812,cwnd=7.0 ssth=8.0 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+441.76,SENDER,SEND,18812,,cwnd=7.0 ssth=8.0 rwnd=65.5 SS,bytes 11000..11999
+441.76,SENDER,SEND,19812,,cwnd=7.0 ssth=8.0 rwnd=65.5 SS,bytes 12000..12999
+483.6,RECEIVER,DELIVER,14812,,,1000 bytes to process on port 80
+483.6,RECEIVER,ACK,,15812,rwnd=65535 bytes,cumulative ACK
+491.76,RECEIVER,DELIVER,15812,,,1000 bytes to process on port 80
+491.76,RECEIVER,ACK,,16812,rwnd=65535 bytes,cumulative ACK
+499.92,RECEIVER,DELIVER,16812,,,1000 bytes to process on port 80
+499.92,RECEIVER,ACK,,17812,rwnd=65535 bytes,cumulative ACK
+508.08,RECEIVER,DELIVER,17812,,,1000 bytes to process on port 80
+508.08,RECEIVER,ACK,,18812,rwnd=65535 bytes,cumulative ACK
+516.24,RECEIVER,DELIVER,18812,,,1000 bytes to process on port 80
+516.24,RECEIVER,ACK,,19812,rwnd=65535 bytes,cumulative ACK
+516.24,NETWORK,CORRUPT,6881,19812,,ACK 19812: bit error injected
+524.4,RECEIVER,DELIVER,19812,,,1000 bytes to process on port 80
+524.4,RECEIVER,ACK,,20812,rwnd=65535 bytes,cumulative ACK
+533.76,SENDER,RECV,,15812,cwnd=8.0 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1 MSS"
+533.76,SENDER,SEND,20812,,cwnd=8.0 ssth=8.0 rwnd=65.5 CA,bytes 13000..13999
+533.76,SENDER,SEND,21812,,cwnd=8.0 ssth=8.0 rwnd=65.5 CA,bytes 14000..14999
+533.76,SENDER,SEND,22812,,cwnd=8.0 ssth=8.0 rwnd=65.5 CA,bytes 15000..15999
+533.76,NETWORK,CORRUPT,22812,6881,,pkt 22812: bit error injected
+541.92,SENDER,RECV,,16812,cwnd=8.1 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+541.92,SENDER,SEND,23812,,cwnd=8.1 ssth=8.0 rwnd=65.5 CA,bytes 16000..16999
+550.08,SENDER,RECV,,17812,cwnd=8.2 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+550.08,SENDER,SEND,24812,,cwnd=8.2 ssth=8.0 rwnd=65.5 CA,bytes 17000..17999
+550.08,NETWORK,CORRUPT,24812,6881,,pkt 24812: bit error injected
+558.24,SENDER,RECV,,18812,cwnd=8.4 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+558.24,SENDER,SEND,25812,,cwnd=8.4 ssth=8.0 rwnd=65.5 CA,bytes 18000..18999
+566.4,SENDER,DROP,,19820,,"checksum error, segment ignored"
+574.56,SENDER,RECV,,20812,cwnd=8.5 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+574.56,SENDER,SEND,26812,,cwnd=8.5 ssth=8.0 rwnd=65.5 CA,bytes 19000..19999
+591.92,RECEIVER,DELIVER,20812,,,1000 bytes to process on port 80
+591.92,RECEIVER,ACK,,21812,rwnd=65535 bytes,cumulative ACK
+600.08,RECEIVER,DELIVER,21812,,,1000 bytes to process on port 80
+600.08,RECEIVER,ACK,,22812,rwnd=65535 bytes,cumulative ACK
+608.24,RECEIVER,DROP,22812,,,"checksum error, segment ignored"
+616.4,RECEIVER,BUFFER,23812,,,"gap before it, need 22812"
+616.4,RECEIVER,ACK,,22812,rwnd=65535 bytes,"duplicate ACK, still waiting for 22812"
+624.56,RECEIVER,DROP,24812,,,"checksum error, segment ignored"
+632.72,RECEIVER,BUFFER,25812,,,"gap before it, need 22812"
+632.72,RECEIVER,ACK,,22812,rwnd=65535 bytes,"duplicate ACK, still waiting for 22812"
+640.88,RECEIVER,BUFFER,26812,,,"gap before it, need 22812"
+640.88,RECEIVER,ACK,,22812,rwnd=65535 bytes,"duplicate ACK, still waiting for 22812"
+642.08,SENDER,RECV,,21812,cwnd=8.6 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+650.24,SENDER,RECV,,22812,cwnd=8.7 ssth=8.0 rwnd=65.5 CA,"new ACK, cwnd +1/cwnd"
+666.56,SENDER,RECV,,22812,cwnd=8.7 ssth=8.0 rwnd=65.5 CA,duplicate ACK #1
+682.88,SENDER,RECV,,22812,cwnd=8.7 ssth=8.0 rwnd=65.5 CA,duplicate ACK #2
+691.04,SENDER,RETRANSMIT,22812,,cwnd=5.5 ssth=2.5 rwnd=65.5 FR,bytes 15000..15999
+691.04,SENDER,RECV,,22812,cwnd=5.5 ssth=2.5 rwnd=65.5 FR,3 duplicate ACKs -> FAST RETRANSMIT
+749.2,RECEIVER,DELIVER,22812,,,1000 bytes to process on port 80
+749.2,RECEIVER,DELIVER,23812,,,1000 bytes to process on port 80
+749.2,RECEIVER,ACK,,24812,rwnd=65535 bytes,cumulative ACK
+799.36,SENDER,RETRANSMIT,24812,,cwnd=5.5 ssth=2.5 rwnd=65.5 FR,bytes 17000..17999
+799.36,NETWORK,CORRUPT,24812,6881,,pkt 24812: bit error injected
+799.36,SENDER,RECV,,24812,cwnd=4.5 ssth=2.5 rwnd=65.5 FR,"partial ACK, resend next missing segment"
+857.52,RECEIVER,DROP,24812,,,"checksum error, segment ignored"
+1099.36,SENDER,TIMEOUT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,"cwnd back to 1 MSS, next RTO 600 ms"
+1099.36,SENDER,RETRANSMIT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,bytes 17000..17999
+1099.36,NETWORK,CORRUPT,24812,6881,,pkt 24812: bit error injected
+1157.52,RECEIVER,DROP,24812,,,"checksum error, segment ignored"
+1699.36,SENDER,TIMEOUT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,"cwnd back to 1 MSS, next RTO 1200 ms"
+1699.36,SENDER,RETRANSMIT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,bytes 17000..17999
+1757.52,RECEIVER,DELIVER,24812,,,1000 bytes to process on port 80
+1757.52,RECEIVER,DELIVER,25812,,,1000 bytes to process on port 80
+1757.52,RECEIVER,DELIVER,26812,,,1000 bytes to process on port 80
+1757.52,RECEIVER,ACK,,27812,rwnd=65535 bytes,cumulative ACK
+1757.52,NETWORK,DROP,6881,27812,,ACK 27812: lost in channel
+2899.36,SENDER,TIMEOUT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,"cwnd back to 1 MSS, next RTO 2400 ms"
+2899.36,SENDER,RETRANSMIT,24812,,cwnd=1.0 ssth=2.5 rwnd=65.5 SS,bytes 17000..17999
+2957.52,RECEIVER,DROP,24812,,,duplicate of delivered segment
+2957.52,RECEIVER,ACK,,27812,rwnd=65535 bytes,cumulative ACK
+3007.68,SENDER,RECV,,27812,cwnd=2.0 ssth=2.5 rwnd=65.5 SS,"new ACK, cwnd +1 MSS"
+3007.68,SENDER,SEND,27812,6881,FIN_WAIT_1,FIN+ACK
+3057.84,RECEIVER,RECV,27812,,CLOSE_WAIT,FIN from client
+3057.84,RECEIVER,ACK,,27813,rwnd=65535 bytes,ACK of client FIN
+3057.84,RECEIVER,SEND,,27813,rwnd=65535 bytes,server has no more data
+3108.0,SENDER,RECV,,27813,FIN_WAIT_2,our FIN is acknowledged
+3108.16,SENDER,RECV,6881,27813,FIN_WAIT_2,FIN from server
+3108.16,SENDER,SEND,27813,6882,TIME_WAIT,ACK (of server FIN)
+3108.16,NETWORK,DROP,27813,6882,,ACK 6882: lost in channel
+3357.84,RECEIVER,TIMEOUT,,,LAST_ACK,no answer to SYN+ACK/FIN
+3357.84,RECEIVER,RETRANSMIT,,27813,rwnd=65535 bytes,FIN+ACK again
+3357.84,NETWORK,DROP,6881,27813,,FIN+ACK: lost in channel
+3957.84,RECEIVER,TIMEOUT,,,LAST_ACK,no answer to SYN+ACK/FIN
+3957.84,RECEIVER,RETRANSMIT,,27813,rwnd=65535 bytes,FIN+ACK again
+4008.0,SENDER,RECV,6881,27813,TIME_WAIT,FIN from server
+4008.0,SENDER,SEND,27813,6882,TIME_WAIT,ACK (of server FIN)
+4058.16,RECEIVER,RECV,27813,6882,CLOSED,"last ACK, connection closed"
+13608.0,SENDER,STATE,,,,TIME_WAIT over -> CLOSED

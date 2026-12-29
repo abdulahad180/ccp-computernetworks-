@@ -1,0 +1,33 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,packet 1/6,wait for ACK of packet 1
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+58.16,RECEIVER,ACK,,0,,received correctly
+108.32,SENDER,RECV,,0,packet 1/6,"ACK, stop timer"
+108.32,SENDER,SEND,1,,packet 2/6,wait for ACK of packet 2
+166.48,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+166.48,RECEIVER,ACK,,1,,received correctly
+166.48,NETWORK,DROP,0,1,,ACK 1: lost in channel
+282.8,SENDER,TIMEOUT,1,,packet 2/6,no ACK within 174 ms
+282.8,SENDER,RETRANSMIT,1,,packet 2/6,resend after timeout
+340.96,RECEIVER,DROP,1,,expect 0,duplicate discarded
+340.96,RECEIVER,ACK,,1,,ACK again for the duplicate
+391.12,SENDER,RECV,,1,packet 2/6,"ACK, stop timer"
+391.12,SENDER,SEND,0,,packet 3/6,wait for ACK of packet 3
+449.28,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+449.28,RECEIVER,ACK,,0,,received correctly
+499.44,SENDER,RECV,,0,packet 3/6,"ACK, stop timer"
+499.44,SENDER,SEND,1,,packet 4/6,wait for ACK of packet 4
+499.44,NETWORK,DROP,1,0,,pkt 1: lost in channel
+673.92,SENDER,TIMEOUT,1,,packet 4/6,no ACK within 174 ms
+673.92,SENDER,RETRANSMIT,1,,packet 4/6,resend after timeout
+732.08,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+732.08,RECEIVER,ACK,,1,,received correctly
+782.24,SENDER,RECV,,1,packet 4/6,"ACK, stop timer"
+782.24,SENDER,SEND,0,,packet 5/6,wait for ACK of packet 5
+840.4,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+840.4,RECEIVER,ACK,,0,,received correctly
+890.56,SENDER,RECV,,0,packet 5/6,"ACK, stop timer"
+890.56,SENDER,SEND,1,,packet 6/6,wait for ACK of packet 6
+948.72,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+948.72,RECEIVER,ACK,,1,,received correctly
+998.88,SENDER,RECV,,1,packet 6/6,"ACK, stop timer"

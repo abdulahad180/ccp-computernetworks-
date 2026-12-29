@@ -1,0 +1,51 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,[0..3] next=1,packet #0
+0.0,SENDER,SEND,1,,[0..3] next=2,packet #1
+0.0,SENDER,SEND,2,,[0..3] next=3,packet #2
+0.0,NETWORK,DROP,2,0,,pkt 2: lost in channel
+0.0,SENDER,SEND,3,,[0..3] next=4,packet #3
+48.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+48.16,RECEIVER,ACK,,0,expect 1,cumulative ACK
+56.32,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+56.32,RECEIVER,ACK,,1,expect 2,cumulative ACK
+72.64,RECEIVER,DROP,3,,expect 2,"out of order, discarded"
+72.64,RECEIVER,ACK,,1,expect 2,cumulative ACK
+88.32,SENDER,RECV,,0,[1..4] next=4,"cumulative ACK, window slides"
+88.32,SENDER,SEND,4,,[1..4] next=5,packet #4
+96.48,SENDER,RECV,,1,[2..5] next=5,"cumulative ACK, window slides"
+96.48,SENDER,SEND,5,,[2..5] next=6,packet #5
+96.48,NETWORK,DROP,5,0,,pkt 5: lost in channel
+112.8,SENDER,RECV,,1,[2..5] next=6,duplicate ACK ignored
+136.48,RECEIVER,DROP,4,,expect 2,"out of order, discarded"
+136.48,RECEIVER,ACK,,1,expect 2,cumulative ACK
+176.64,SENDER,RECV,,1,[2..5] next=6,duplicate ACK ignored
+277.68,SENDER,TIMEOUT,2,,[2..5] next=6,"go back to #2, resend 4 packet(s)"
+277.68,SENDER,RETRANSMIT,2,,[2..5] next=6,packet #2
+277.68,SENDER,RETRANSMIT,3,,[2..5] next=6,packet #3
+277.68,SENDER,RETRANSMIT,4,,[2..5] next=6,packet #4
+277.68,SENDER,RETRANSMIT,5,,[2..5] next=6,packet #5
+325.84,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+325.84,RECEIVER,ACK,,2,expect 3,cumulative ACK
+334.0,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+334.0,RECEIVER,ACK,,3,expect 4,cumulative ACK
+342.16,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+342.16,RECEIVER,ACK,,4,expect 5,cumulative ACK
+350.32,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+350.32,RECEIVER,ACK,,5,expect 6,cumulative ACK
+366.0,SENDER,RECV,,2,[3..6] next=6,"cumulative ACK, window slides"
+366.0,SENDER,SEND,6,,[3..6] next=7,packet #6
+374.16,SENDER,RECV,,3,[4..7] next=7,"cumulative ACK, window slides"
+374.16,SENDER,SEND,7,,[4..7] next=8,packet #7
+382.32,SENDER,RECV,,4,[5..7] next=8,"cumulative ACK, window slides"
+390.48,SENDER,RECV,,5,[6..7] next=8,"cumulative ACK, window slides"
+414.16,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+414.16,RECEIVER,ACK,,6,expect 7,cumulative ACK
+422.32,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+422.32,RECEIVER,ACK,,7,expect 0,cumulative ACK
+422.32,NETWORK,DROP,0,7,,ACK 7: lost in channel
+454.32,SENDER,RECV,,6,[7..7] next=8,"cumulative ACK, window slides"
+635.52,SENDER,TIMEOUT,7,,[7..7] next=8,"go back to #7, resend 1 packet(s)"
+635.52,SENDER,RETRANSMIT,7,,[7..7] next=8,packet #7
+683.68,RECEIVER,DROP,7,,expect 0,"out of order, discarded"
+683.68,RECEIVER,ACK,,7,expect 0,cumulative ACK
+723.84,SENDER,RECV,,7,done,"cumulative ACK, window slides"

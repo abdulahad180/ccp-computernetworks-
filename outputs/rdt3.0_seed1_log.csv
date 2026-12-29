@@ -1,0 +1,114 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,packet 1/20,wait for ACK of packet 1
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+58.16,RECEIVER,ACK,,0,,received correctly
+108.32,SENDER,RECV,,0,packet 1/20,"ACK, stop timer"
+108.32,SENDER,SEND,1,,packet 2/20,wait for ACK of packet 2
+166.48,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+166.48,RECEIVER,ACK,,1,,received correctly
+216.64,SENDER,RECV,,1,packet 2/20,"ACK, stop timer"
+216.64,SENDER,SEND,0,,packet 3/20,wait for ACK of packet 3
+274.8,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+274.8,RECEIVER,ACK,,0,,received correctly
+324.96,SENDER,RECV,,0,packet 3/20,"ACK, stop timer"
+324.96,SENDER,SEND,1,,packet 4/20,wait for ACK of packet 4
+383.12,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+383.12,RECEIVER,ACK,,1,,received correctly
+433.28,SENDER,RECV,,1,packet 4/20,"ACK, stop timer"
+433.28,SENDER,SEND,0,,packet 5/20,wait for ACK of packet 5
+491.44,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+491.44,RECEIVER,ACK,,0,,received correctly
+541.6,SENDER,RECV,,0,packet 5/20,"ACK, stop timer"
+541.6,SENDER,SEND,1,,packet 6/20,wait for ACK of packet 6
+599.76,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+599.76,RECEIVER,ACK,,1,,received correctly
+649.92,SENDER,RECV,,1,packet 6/20,"ACK, stop timer"
+649.92,SENDER,SEND,0,,packet 7/20,wait for ACK of packet 7
+708.08,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+708.08,RECEIVER,ACK,,0,,received correctly
+758.24,SENDER,RECV,,0,packet 7/20,"ACK, stop timer"
+758.24,SENDER,SEND,1,,packet 8/20,wait for ACK of packet 8
+816.4,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+816.4,RECEIVER,ACK,,1,,received correctly
+866.56,SENDER,RECV,,1,packet 8/20,"ACK, stop timer"
+866.56,SENDER,SEND,0,,packet 9/20,wait for ACK of packet 9
+866.56,NETWORK,DROP,0,0,,pkt 0: lost in channel
+1041.04,SENDER,TIMEOUT,0,,packet 9/20,no ACK within 174 ms
+1041.04,SENDER,RETRANSMIT,0,,packet 9/20,resend after timeout
+1099.2,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+1099.2,RECEIVER,ACK,,0,,received correctly
+1149.36,SENDER,RECV,,0,packet 9/20,"ACK, stop timer"
+1149.36,SENDER,SEND,1,,packet 10/20,wait for ACK of packet 10
+1207.52,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+1207.52,RECEIVER,ACK,,1,,received correctly
+1257.68,SENDER,RECV,,1,packet 10/20,"ACK, stop timer"
+1257.68,SENDER,SEND,0,,packet 11/20,wait for ACK of packet 11
+1315.84,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+1315.84,RECEIVER,ACK,,0,,received correctly
+1366.0,SENDER,RECV,,0,packet 11/20,"ACK, stop timer"
+1366.0,SENDER,SEND,1,,packet 12/20,wait for ACK of packet 12
+1424.16,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+1424.16,RECEIVER,ACK,,1,,received correctly
+1474.32,SENDER,RECV,,1,packet 12/20,"ACK, stop timer"
+1474.32,SENDER,SEND,0,,packet 13/20,wait for ACK of packet 13
+1532.48,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+1532.48,RECEIVER,ACK,,0,,received correctly
+1582.64,SENDER,RECV,,0,packet 13/20,"ACK, stop timer"
+1582.64,SENDER,SEND,1,,packet 14/20,wait for ACK of packet 14
+1582.64,NETWORK,CORRUPT,1,0,,pkt 1: bit error injected
+1640.8,RECEIVER,DROP,1,,expect 1,checksum error
+1640.8,RECEIVER,ACK,,0,,duplicate ACK replaces NAK
+1690.96,SENDER,RECV,,0,packet 14/20,"duplicate ACK ignored, the timer will handle it"
+1757.12,SENDER,TIMEOUT,1,,packet 14/20,no ACK within 174 ms
+1757.12,SENDER,RETRANSMIT,1,,packet 14/20,resend after timeout
+1815.28,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+1815.28,RECEIVER,ACK,,1,,received correctly
+1865.44,SENDER,RECV,,1,packet 14/20,"ACK, stop timer"
+1865.44,SENDER,SEND,0,,packet 15/20,wait for ACK of packet 15
+1865.44,NETWORK,CORRUPT,0,0,,pkt 0: bit error injected
+1923.6,RECEIVER,DROP,0,,expect 0,checksum error
+1923.6,RECEIVER,ACK,,1,,duplicate ACK replaces NAK
+1973.76,SENDER,RECV,,1,packet 15/20,"duplicate ACK ignored, the timer will handle it"
+2039.92,SENDER,TIMEOUT,0,,packet 15/20,no ACK within 174 ms
+2039.92,SENDER,RETRANSMIT,0,,packet 15/20,resend after timeout
+2039.92,NETWORK,CORRUPT,0,0,,pkt 0: bit error injected
+2098.08,RECEIVER,DROP,0,,expect 0,checksum error
+2098.08,RECEIVER,ACK,,1,,duplicate ACK replaces NAK
+2148.24,SENDER,RECV,,1,packet 15/20,"duplicate ACK ignored, the timer will handle it"
+2214.4,SENDER,TIMEOUT,0,,packet 15/20,no ACK within 174 ms
+2214.4,SENDER,RETRANSMIT,0,,packet 15/20,resend after timeout
+2272.56,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+2272.56,RECEIVER,ACK,,0,,received correctly
+2322.72,SENDER,RECV,,0,packet 15/20,"ACK, stop timer"
+2322.72,SENDER,SEND,1,,packet 16/20,wait for ACK of packet 16
+2380.88,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+2380.88,RECEIVER,ACK,,1,,received correctly
+2431.04,SENDER,RECV,,1,packet 16/20,"ACK, stop timer"
+2431.04,SENDER,SEND,0,,packet 17/20,wait for ACK of packet 17
+2489.2,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+2489.2,RECEIVER,ACK,,0,,received correctly
+2539.36,SENDER,RECV,,0,packet 17/20,"ACK, stop timer"
+2539.36,SENDER,SEND,1,,packet 18/20,wait for ACK of packet 18
+2597.52,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+2597.52,RECEIVER,ACK,,1,,received correctly
+2647.68,SENDER,RECV,,1,packet 18/20,"ACK, stop timer"
+2647.68,SENDER,SEND,0,,packet 19/20,wait for ACK of packet 19
+2647.68,NETWORK,CORRUPT,0,0,,pkt 0: bit error injected
+2705.84,RECEIVER,DROP,0,,expect 0,checksum error
+2705.84,RECEIVER,ACK,,1,,duplicate ACK replaces NAK
+2705.84,NETWORK,CORRUPT,0,1,,ACK 1: bit error injected
+2756.0,SENDER,RECV,,9,packet 19/20,"corrupted ACK ignored, the timer will handle it"
+2822.16,SENDER,TIMEOUT,0,,packet 19/20,no ACK within 174 ms
+2822.16,SENDER,RETRANSMIT,0,,packet 19/20,resend after timeout
+2880.32,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+2880.32,RECEIVER,ACK,,0,,received correctly
+2880.32,NETWORK,DROP,0,0,,ACK 0: lost in channel
+2996.64,SENDER,TIMEOUT,0,,packet 19/20,no ACK within 174 ms
+2996.64,SENDER,RETRANSMIT,0,,packet 19/20,resend after timeout
+3054.8,RECEIVER,DROP,0,,expect 1,duplicate discarded
+3054.8,RECEIVER,ACK,,0,,ACK again for the duplicate
+3104.96,SENDER,RECV,,0,packet 19/20,"ACK, stop timer"
+3104.96,SENDER,SEND,1,,packet 20/20,wait for ACK of packet 20
+3163.12,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+3163.12,RECEIVER,ACK,,1,,received correctly
+3213.28,SENDER,RECV,,1,packet 20/20,"ACK, stop timer"

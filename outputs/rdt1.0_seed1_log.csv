@@ -1,0 +1,60 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,,channel is assumed perfect
+0.0,SENDER,SEND,1,,,channel is assumed perfect
+0.0,SENDER,SEND,2,,,channel is assumed perfect
+0.0,SENDER,SEND,3,,,channel is assumed perfect
+0.0,SENDER,SEND,4,,,channel is assumed perfect
+0.0,SENDER,SEND,5,,,channel is assumed perfect
+0.0,SENDER,SEND,6,,,channel is assumed perfect
+0.0,SENDER,SEND,7,,,channel is assumed perfect
+0.0,SENDER,SEND,8,,,channel is assumed perfect
+0.0,SENDER,SEND,9,,,channel is assumed perfect
+0.0,SENDER,SEND,10,,,channel is assumed perfect
+0.0,SENDER,SEND,11,,,channel is assumed perfect
+0.0,SENDER,SEND,12,,,channel is assumed perfect
+0.0,SENDER,SEND,13,,,channel is assumed perfect
+0.0,SENDER,SEND,14,,,channel is assumed perfect
+0.0,SENDER,SEND,15,,,channel is assumed perfect
+0.0,SENDER,SEND,16,,,channel is assumed perfect
+0.0,NETWORK,DROP,16,0,,pkt 16: lost in channel
+0.0,SENDER,SEND,17,,,channel is assumed perfect
+0.0,SENDER,SEND,18,,,channel is assumed perfect
+0.0,SENDER,SEND,19,,,channel is assumed perfect
+58.16,RECEIVER,RECV,0,,,no checksum check in RDT 1.0
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+66.32,RECEIVER,RECV,1,,,no checksum check in RDT 1.0
+66.32,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+74.48,RECEIVER,RECV,2,,,no checksum check in RDT 1.0
+74.48,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+82.64,RECEIVER,RECV,3,,,no checksum check in RDT 1.0
+82.64,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+90.8,RECEIVER,RECV,4,,,no checksum check in RDT 1.0
+90.8,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+98.96,RECEIVER,RECV,5,,,no checksum check in RDT 1.0
+98.96,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+107.12,RECEIVER,RECV,6,,,no checksum check in RDT 1.0
+107.12,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+115.28,RECEIVER,RECV,7,,,no checksum check in RDT 1.0
+115.28,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+123.44,RECEIVER,RECV,8,,,no checksum check in RDT 1.0
+123.44,RECEIVER,DELIVER,8,,,1000 bytes to process on port 80
+131.6,RECEIVER,RECV,9,,,no checksum check in RDT 1.0
+131.6,RECEIVER,DELIVER,9,,,1000 bytes to process on port 80
+139.76,RECEIVER,RECV,10,,,no checksum check in RDT 1.0
+139.76,RECEIVER,DELIVER,10,,,1000 bytes to process on port 80
+147.92,RECEIVER,RECV,11,,,no checksum check in RDT 1.0
+147.92,RECEIVER,DELIVER,11,,,1000 bytes to process on port 80
+156.08,RECEIVER,RECV,12,,,no checksum check in RDT 1.0
+156.08,RECEIVER,DELIVER,12,,,1000 bytes to process on port 80
+164.24,RECEIVER,RECV,13,,,no checksum check in RDT 1.0
+164.24,RECEIVER,DELIVER,13,,,1000 bytes to process on port 80
+172.4,RECEIVER,RECV,14,,,no checksum check in RDT 1.0
+172.4,RECEIVER,DELIVER,14,,,1000 bytes to process on port 80
+180.56,RECEIVER,RECV,15,,,no checksum check in RDT 1.0
+180.56,RECEIVER,DELIVER,15,,,1000 bytes to process on port 80
+196.88,RECEIVER,RECV,17,,,no checksum check in RDT 1.0
+196.88,RECEIVER,DELIVER,17,,,1000 bytes to process on port 80
+205.04,RECEIVER,RECV,18,,,no checksum check in RDT 1.0
+205.04,RECEIVER,DELIVER,18,,,1000 bytes to process on port 80
+213.2,RECEIVER,RECV,19,,,no checksum check in RDT 1.0
+213.2,RECEIVER,DELIVER,19,,,1000 bytes to process on port 80

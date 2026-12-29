@@ -1,0 +1,81 @@
+=== UDP: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=1 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=2 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=3 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=4 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=5 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=6 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=7 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=8 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=9 1000 bytes, no connection, no ACK expected  ------->
+      0.0  SEND seq=10 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=11 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=12 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=13 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=14 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=15 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=16 1000 bytes, no connection, no ACK expected ------->
+      0.0                                                            --X    DROP: pkt 16: lost in channel
+      0.0  SEND seq=17 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=18 1000 bytes, no connection, no ACK expected ------->
+      0.0  SEND seq=19 1000 bytes, no connection, no ACK expected ------->
+     58.1                                                                   RECV seq=0 checksum ok
+     58.1                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     66.1                                                                   RECV seq=1 checksum ok
+     66.1                                                                   DELIVER seq=1 1000 bytes to process on port 80
+     74.2                                                                   RECV seq=2 checksum ok
+     74.2                                                                   DELIVER seq=2 1000 bytes to process on port 80
+     82.3                                                                   RECV seq=3 checksum ok
+     82.3                                                                   DELIVER seq=3 1000 bytes to process on port 80
+     90.3                                                                   RECV seq=4 checksum ok
+     90.3                                                                   DELIVER seq=4 1000 bytes to process on port 80
+     98.4                                                                   RECV seq=5 checksum ok
+     98.4                                                                   DELIVER seq=5 1000 bytes to process on port 80
+    106.4                                                                   RECV seq=6 checksum ok
+    106.4                                                                   DELIVER seq=6 1000 bytes to process on port 80
+    114.5                                                                   RECV seq=7 checksum ok
+    114.5                                                                   DELIVER seq=7 1000 bytes to process on port 80
+    122.6                                                                   RECV seq=8 checksum ok
+    122.6                                                                   DELIVER seq=8 1000 bytes to process on port 80
+    130.6                                                                   RECV seq=9 checksum ok
+    130.6                                                                   DELIVER seq=9 1000 bytes to process on port 80
+    138.7                                                                   RECV seq=10 checksum ok
+    138.7                                                                   DELIVER seq=10 1000 bytes to process on port 80
+    146.8                                                                   RECV seq=11 checksum ok
+    146.8                                                                   DELIVER seq=11 1000 bytes to process on port 80
+    154.8                                                                   RECV seq=12 checksum ok
+    154.8                                                                   DELIVER seq=12 1000 bytes to process on port 80
+    162.9                                                                   RECV seq=13 checksum ok
+    162.9                                                                   DELIVER seq=13 1000 bytes to process on port 80
+    171.0                                                                   RECV seq=14 checksum ok
+    171.0                                                                   DELIVER seq=14 1000 bytes to process on port 80
+    179.0                                                                   RECV seq=15 checksum ok
+    179.0                                                                   DELIVER seq=15 1000 bytes to process on port 80
+    195.2                                                                   RECV seq=17 checksum ok
+    195.2                                                                   DELIVER seq=17 1000 bytes to process on port 80
+    203.2                                                                   RECV seq=18 checksum ok
+    203.2                                                                   DELIVER seq=18 1000 bytes to process on port 80
+    211.3                                                                   RECV seq=19 checksum ok
+    211.3                                                                   DELIVER seq=19 1000 bytes to process on port 80
+
+METRICS
+  Protocol                       : UDP
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 20
+  Segments delivered             : 19
+  Retransmissions                : 0
+  Control segments sent          : 0
+  Lost / queue drop / corrupted  : 1 / 0 / 0
+  Receiver buffer drops          : 0
+  Loss rate                      : 5.0%
+  Completion time                : 211.3 ms (simulated)
+  Throughput                     : 719.4 kbit/s
+  Efficiency (useful/sent)       : 95.0%
+  Delivery ratio                 : 95.0%
+  Received data == sent data     : NO

@@ -1,0 +1,167 @@
+=== TCP: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+TCP SEGMENT HEADERS
+  t=    0.0  SYN
+             src_port=5000 dst_port=80 seq=7811 ack=0 flags=SYN rwnd=65535 checksum=0x6985 len=0
+  t=   50.2  SYN+ACK
+             src_port=80 dst_port=5000 seq=6880 ack=7812 flags=SYN+ACK rwnd=65535 checksum=0x4E94 len=0
+  t=  100.3  ACK (handshake)
+             src_port=5000 dst_port=80 seq=7812 ack=6881 flags=ACK rwnd=65535 checksum=0x4E95 len=0
+  t=  100.3  First data segment
+             src_port=5000 dst_port=80 seq=7812 ack=6881 flags=ACK rwnd=65535 checksum=0x51AA len=1000
+  t=  208.8  First data ACK
+             src_port=80 dst_port=5000 seq=6881 ack=8812 flags=ACK rwnd=65535 checksum=0x4AAD len=0
+  t= 3007.7  FIN+ACK
+             src_port=5000 dst_port=80 seq=27812 ack=6881 flags=FIN+ACK rwnd=65535 checksum=0x0074 len=0
+  t= 3057.8  Server FIN+ACK
+             src_port=80 dst_port=5000 seq=6881 ack=27813 flags=FIN+ACK rwnd=65535 checksum=0x0073 len=0
+  t= 3108.2  ACK (of server FIN)
+             src_port=5000 dst_port=80 seq=27813 ack=6882 flags=ACK rwnd=65535 checksum=0x0073 len=0
+
+Windows are in MSS. SS = slow start, CA = congestion avoidance, FR = fast recovery
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=7811 ack=0 SYN (SYN_SENT)                     ------->
+     50.2                                                                   RECV seq=7811 [SYN_RCVD] SYN
+     50.2                                                         <-------  SEND ack=7812 [rwnd=65535 bytes] SYN+ACK
+    100.3  RECV seq=6880 ack=7812 SYN+ACK, connection established 
+    100.3  SEND seq=7812 ack=6881 ACK (handshake) (ESTABLISHED)   ------->
+    100.3  SEND seq=7812 cwnd=1.0 ssth=8.0 rwnd=65.5 SS           ------->
+    150.5                                                                   RECV seq=7812 ack=6881 [ESTABLISHED] handshake complete
+    158.6                                                                   DELIVER seq=7812 1000 bytes to process on port 80
+    158.6                                                         <-------  ACK ack=8812 [rwnd=65535 bytes] cumulative ACK
+    208.8  RECV ack=8812 cwnd=2.0 ssth=8.0 rwnd=65.5 SS           
+    208.8  SEND seq=8812 cwnd=2.0 ssth=8.0 rwnd=65.5 SS           ------->
+    208.8  SEND seq=9812 cwnd=2.0 ssth=8.0 rwnd=65.5 SS           ------->
+    267.0                                                                   DELIVER seq=8812 1000 bytes to process on port 80
+    267.0                                                         <-------  ACK ack=9812 [rwnd=65535 bytes] cumulative ACK
+    275.1                                                                   DELIVER seq=9812 1000 bytes to process on port 80
+    275.1                                                         <-------  ACK ack=10812 [rwnd=65535 bytes] cumulative ACK
+    317.1  RECV ack=9812 cwnd=3.0 ssth=8.0 rwnd=65.5 SS           
+    317.1  SEND seq=10812 cwnd=3.0 ssth=8.0 rwnd=65.5 SS          ------->
+    317.1  SEND seq=11812 cwnd=3.0 ssth=8.0 rwnd=65.5 SS          ------->
+    325.3  RECV ack=10812 cwnd=4.0 ssth=8.0 rwnd=65.5 SS          
+    325.3  SEND seq=12812 cwnd=4.0 ssth=8.0 rwnd=65.5 SS          ------->
+    325.3  SEND seq=13812 cwnd=4.0 ssth=8.0 rwnd=65.5 SS          ------->
+    375.3                                                                   DELIVER seq=10812 1000 bytes to process on port 80
+    375.3                                                         <-------  ACK ack=11812 [rwnd=65535 bytes] cumulative ACK
+    383.4                                                                   DELIVER seq=11812 1000 bytes to process on port 80
+    383.4                                                         <-------  ACK ack=12812 [rwnd=65535 bytes] cumulative ACK
+    391.6                                                                   DELIVER seq=12812 1000 bytes to process on port 80
+    391.6                                                         <-------  ACK ack=13812 [rwnd=65535 bytes] cumulative ACK
+    399.8                                                                   DELIVER seq=13812 1000 bytes to process on port 80
+    399.8                                                         <-------  ACK ack=14812 [rwnd=65535 bytes] cumulative ACK
+    399.8                                                            --X    DROP: ACK 14812: lost in channel
+    425.4  RECV ack=11812 cwnd=5.0 ssth=8.0 rwnd=65.5 SS          
+    425.4  SEND seq=14812 cwnd=5.0 ssth=8.0 rwnd=65.5 SS          ------->
+    425.4  SEND seq=15812 cwnd=5.0 ssth=8.0 rwnd=65.5 SS          ------->
+    433.6  RECV ack=12812 cwnd=6.0 ssth=8.0 rwnd=65.5 SS          
+    433.6  SEND seq=16812 cwnd=6.0 ssth=8.0 rwnd=65.5 SS          ------->
+    433.6  SEND seq=17812 cwnd=6.0 ssth=8.0 rwnd=65.5 SS          ------->
+    441.8  RECV ack=13812 cwnd=7.0 ssth=8.0 rwnd=65.5 SS          
+    441.8  SEND seq=18812 cwnd=7.0 ssth=8.0 rwnd=65.5 SS          ------->
+    441.8  SEND seq=19812 cwnd=7.0 ssth=8.0 rwnd=65.5 SS          ------->
+    483.6                                                                   DELIVER seq=14812 1000 bytes to process on port 80
+    483.6                                                         <-------  ACK ack=15812 [rwnd=65535 bytes] cumulative ACK
+    491.8                                                                   DELIVER seq=15812 1000 bytes to process on port 80
+    491.8                                                         <-------  ACK ack=16812 [rwnd=65535 bytes] cumulative ACK
+    499.9                                                                   DELIVER seq=16812 1000 bytes to process on port 80
+    499.9                                                         <-------  ACK ack=17812 [rwnd=65535 bytes] cumulative ACK
+    508.1                                                                   DELIVER seq=17812 1000 bytes to process on port 80
+    508.1                                                         <-------  ACK ack=18812 [rwnd=65535 bytes] cumulative ACK
+    516.2                                                                   DELIVER seq=18812 1000 bytes to process on port 80
+    516.2                                                         <-------  ACK ack=19812 [rwnd=65535 bytes] cumulative ACK
+    516.2                                                           ~~!~~   CORRUPT: ACK 19812: bit error injected
+    524.4                                                                   DELIVER seq=19812 1000 bytes to process on port 80
+    524.4                                                         <-------  ACK ack=20812 [rwnd=65535 bytes] cumulative ACK
+    533.8  RECV ack=15812 cwnd=8.0 ssth=8.0 rwnd=65.5 CA          
+    533.8  SEND seq=20812 cwnd=8.0 ssth=8.0 rwnd=65.5 CA          ------->
+    533.8  SEND seq=21812 cwnd=8.0 ssth=8.0 rwnd=65.5 CA          ------->
+    533.8  SEND seq=22812 cwnd=8.0 ssth=8.0 rwnd=65.5 CA          ------->
+    533.8                                                           ~~!~~   CORRUPT: pkt 22812: bit error injected
+    541.9  RECV ack=16812 cwnd=8.1 ssth=8.0 rwnd=65.5 CA          
+    541.9  SEND seq=23812 cwnd=8.1 ssth=8.0 rwnd=65.5 CA          ------->
+    550.1  RECV ack=17812 cwnd=8.2 ssth=8.0 rwnd=65.5 CA          
+    550.1  SEND seq=24812 cwnd=8.2 ssth=8.0 rwnd=65.5 CA          ------->
+    550.1                                                           ~~!~~   CORRUPT: pkt 24812: bit error injected
+    558.2  RECV ack=18812 cwnd=8.4 ssth=8.0 rwnd=65.5 CA          
+    558.2  SEND seq=25812 cwnd=8.4 ssth=8.0 rwnd=65.5 CA          ------->
+    566.4  DROP ack=19820 checksum error, segment ignored         
+    574.6  RECV ack=20812 cwnd=8.5 ssth=8.0 rwnd=65.5 CA          
+    574.6  SEND seq=26812 cwnd=8.5 ssth=8.0 rwnd=65.5 CA          ------->
+    591.9                                                                   DELIVER seq=20812 1000 bytes to process on port 80
+    591.9                                                         <-------  ACK ack=21812 [rwnd=65535 bytes] cumulative ACK
+    600.1                                                                   DELIVER seq=21812 1000 bytes to process on port 80
+    600.1                                                         <-------  ACK ack=22812 [rwnd=65535 bytes] cumulative ACK
+    608.2                                                                   DROP seq=22812 checksum error, segment ignored
+    616.4                                                                   BUFFER seq=23812 gap before it, need 22812
+    616.4                                                         <-------  ACK ack=22812 [rwnd=65535 bytes] duplicate ACK, still waitin
+    624.6                                                                   DROP seq=24812 checksum error, segment ignored
+    632.7                                                                   BUFFER seq=25812 gap before it, need 22812
+    632.7                                                         <-------  ACK ack=22812 [rwnd=65535 bytes] duplicate ACK, still waitin
+    640.9                                                                   BUFFER seq=26812 gap before it, need 22812
+    640.9                                                         <-------  ACK ack=22812 [rwnd=65535 bytes] duplicate ACK, still waitin
+    642.1  RECV ack=21812 cwnd=8.6 ssth=8.0 rwnd=65.5 CA          
+    650.2  RECV ack=22812 cwnd=8.7 ssth=8.0 rwnd=65.5 CA          
+    666.6  RECV ack=22812 cwnd=8.7 ssth=8.0 rwnd=65.5 CA          
+    682.9  RECV ack=22812 cwnd=8.7 ssth=8.0 rwnd=65.5 CA          
+    691.0  RETRANSMIT seq=22812 cwnd=5.5 ssth=2.5 rwnd=65.5 FR    ------->
+    691.0  RECV ack=22812 3 duplicate ACKs -> FAST RETRANSMIT     
+    749.2                                                                   DELIVER seq=22812 1000 bytes to process on port 80
+    749.2                                                                   DELIVER seq=23812 1000 bytes to process on port 80
+    749.2                                                         <-------  ACK ack=24812 [rwnd=65535 bytes] cumulative ACK
+    799.4  RETRANSMIT seq=24812 cwnd=5.5 ssth=2.5 rwnd=65.5 FR    ------->
+    799.4                                                           ~~!~~   CORRUPT: pkt 24812: bit error injected
+    799.4  RECV ack=24812 cwnd=4.5 ssth=2.5 rwnd=65.5 FR          
+    857.5                                                                   DROP seq=24812 checksum error, segment ignored
+   1099.4  TIMEOUT seq=24812 cwnd back to 1 MSS, next RTO 600 ms  
+   1099.4  RETRANSMIT seq=24812 cwnd=1.0 ssth=2.5 rwnd=65.5 SS    ------->
+   1099.4                                                           ~~!~~   CORRUPT: pkt 24812: bit error injected
+   1157.5                                                                   DROP seq=24812 checksum error, segment ignored
+   1699.4  TIMEOUT seq=24812 cwnd back to 1 MSS, next RTO 1200 ms 
+   1699.4  RETRANSMIT seq=24812 cwnd=1.0 ssth=2.5 rwnd=65.5 SS    ------->
+   1757.5                                                                   DELIVER seq=24812 1000 bytes to process on port 80
+   1757.5                                                                   DELIVER seq=25812 1000 bytes to process on port 80
+   1757.5                                                                   DELIVER seq=26812 1000 bytes to process on port 80
+   1757.5                                                         <-------  ACK ack=27812 [rwnd=65535 bytes] cumulative ACK
+   1757.5                                                            --X    DROP: ACK 27812: lost in channel
+   2899.4  TIMEOUT seq=24812 cwnd back to 1 MSS, next RTO 2400 ms 
+   2899.4  RETRANSMIT seq=24812 cwnd=1.0 ssth=2.5 rwnd=65.5 SS    ------->
+   2957.5                                                                   DROP seq=24812 duplicate of delivered segment
+   2957.5                                                         <-------  ACK ack=27812 [rwnd=65535 bytes] cumulative ACK
+   3007.7  RECV ack=27812 cwnd=2.0 ssth=2.5 rwnd=65.5 SS          
+   3007.7  SEND seq=27812 ack=6881 FIN+ACK (FIN_WAIT_1)           ------->
+   3057.8                                                                   RECV seq=27812 [CLOSE_WAIT] FIN from client
+   3057.8                                                         <-------  ACK ack=27813 [rwnd=65535 bytes] ACK of client FIN
+   3057.8                                                         <-------  SEND ack=27813 [rwnd=65535 bytes] server has no more data
+   3108.0  RECV ack=27813 our FIN is acknowledged (FIN_WAIT_2)    
+   3108.2  RECV seq=6881 ack=27813 FIN from server (FIN_WAIT_2)   
+   3108.2  SEND seq=27813 ack=6882 ACK (of server FIN) (TIME_WAIT ------->
+   3108.2                                                            --X    DROP: ACK 6882: lost in channel
+   3357.8                                                                   TIMEOUT [LAST_ACK] no answer to SYN+ACK/FIN
+   3357.8                                                         <-------  RETRANSMIT ack=27813 [rwnd=65535 bytes] FIN+ACK again
+   3357.8                                                            --X    DROP: FIN+ACK: lost in channel
+   3957.8                                                                   TIMEOUT [LAST_ACK] no answer to SYN+ACK/FIN
+   3957.8                                                         <-------  RETRANSMIT ack=27813 [rwnd=65535 bytes] FIN+ACK again
+   4008.0  RECV seq=6881 ack=27813 FIN from server (TIME_WAIT)    
+   4008.0  SEND seq=27813 ack=6882 ACK (of server FIN) (TIME_WAIT ------->
+   4058.2                                                                   RECV seq=27813 ack=6882 [CLOSED] last ACK, connection closed
+  13608.0  STATE TIME_WAIT over -> CLOSED                         
+
+METRICS
+  Protocol                       : TCP
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 25
+  Segments delivered             : 20
+  Retransmissions                : 5
+  Control segments sent          : 31
+  Lost / queue drop / corrupted  : 0 / 0 / 4
+  Receiver buffer drops          : 0
+  Loss rate                      : 0.0%
+  Completion time                : 1757.5 ms (simulated)
+  Throughput                     : 91.0 kbit/s
+  Efficiency (useful/sent)       : 80.0%
+  Delivery ratio                 : 100.0%
+  Received data == sent data     : YES

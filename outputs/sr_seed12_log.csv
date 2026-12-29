@@ -1,0 +1,43 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,[0..3] next=1,packet #0
+0.0,SENDER,SEND,1,,[0..3] next=2,packet #1
+0.0,SENDER,SEND,2,,[0..3] next=3,packet #2
+0.0,NETWORK,DROP,2,0,,pkt 2: lost in channel
+0.0,SENDER,SEND,3,,[0..3] next=4,packet #3
+48.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+48.16,RECEIVER,ACK,,0,rcv [1..4],individual ACK
+56.32,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+56.32,RECEIVER,ACK,,1,rcv [2..5],individual ACK
+72.64,RECEIVER,BUFFER,3,,rcv [2..5],packet #3 waits for #2
+72.64,RECEIVER,ACK,,3,rcv [2..5],individual ACK
+88.32,SENDER,RECV,,0,[1..4] next=4,packet #0 acknowledged
+88.32,SENDER,SEND,4,,[1..4] next=5,packet #4
+96.48,SENDER,RECV,,1,[2..5] next=5,packet #1 acknowledged
+96.48,SENDER,SEND,5,,[2..5] next=6,packet #5
+96.48,NETWORK,DROP,5,0,,pkt 5: lost in channel
+112.8,SENDER,RECV,,3,[2..5] next=6,packet #3 acknowledged
+136.48,RECEIVER,BUFFER,4,,rcv [2..5],packet #4 waits for #2
+136.48,RECEIVER,ACK,,4,rcv [2..5],individual ACK
+176.64,SENDER,RECV,,4,[2..5] next=6,packet #4 acknowledged
+181.2,SENDER,TIMEOUT,2,,[2..5] next=6,only packet #2 is resent
+181.2,SENDER,RETRANSMIT,2,,[2..5] next=6,packet #2
+229.36,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+229.36,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+229.36,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+229.36,RECEIVER,ACK,,2,rcv [5..8],individual ACK
+269.52,SENDER,RECV,,2,[5..7] next=6,packet #2 acknowledged
+269.52,SENDER,SEND,6,,[5..7] next=7,packet #6
+269.52,SENDER,SEND,7,,[5..7] next=8,packet #7
+277.68,SENDER,TIMEOUT,5,,[5..7] next=8,only packet #5 is resent
+277.68,SENDER,RETRANSMIT,5,,[5..7] next=8,packet #5
+317.68,RECEIVER,BUFFER,6,,rcv [5..8],packet #6 waits for #5
+317.68,RECEIVER,ACK,,6,rcv [5..8],individual ACK
+325.84,RECEIVER,BUFFER,7,,rcv [5..8],packet #7 waits for #5
+325.84,RECEIVER,ACK,,7,rcv [5..8],individual ACK
+334.0,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+334.0,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+334.0,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+334.0,RECEIVER,ACK,,5,rcv [8..11],individual ACK
+357.84,SENDER,RECV,,6,[5..7] next=8,packet #6 acknowledged
+366.0,SENDER,RECV,,7,[5..7] next=8,packet #7 acknowledged
+374.16,SENDER,RECV,,5,done,packet #5 acknowledged

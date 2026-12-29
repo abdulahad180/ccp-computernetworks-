@@ -1,0 +1,108 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,[0..3] next=1,packet #0
+0.0,SENDER,SEND,1,,[0..3] next=2,packet #1
+0.0,SENDER,SEND,2,,[0..3] next=3,packet #2
+0.0,SENDER,SEND,3,,[0..3] next=4,packet #3
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+58.16,RECEIVER,ACK,,0,rcv [1..4],individual ACK
+66.32,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+66.32,RECEIVER,ACK,,1,rcv [2..5],individual ACK
+74.48,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+74.48,RECEIVER,ACK,,2,rcv [3..6],individual ACK
+82.64,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+82.64,RECEIVER,ACK,,3,rcv [4..7],individual ACK
+108.32,SENDER,RECV,,0,[1..4] next=4,packet #0 acknowledged
+108.32,SENDER,SEND,4,,[1..4] next=5,packet #4
+116.48,SENDER,RECV,,1,[2..5] next=5,packet #1 acknowledged
+116.48,SENDER,SEND,5,,[2..5] next=6,packet #5
+124.64,SENDER,RECV,,2,[3..6] next=6,packet #2 acknowledged
+124.64,SENDER,SEND,6,,[3..6] next=7,packet #6
+132.8,SENDER,RECV,,3,[4..7] next=7,packet #3 acknowledged
+132.8,SENDER,SEND,7,,[4..7] next=8,packet #7
+166.48,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+166.48,RECEIVER,ACK,,4,rcv [5..8],individual ACK
+174.64,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+174.64,RECEIVER,ACK,,5,rcv [6..9],individual ACK
+182.8,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+182.8,RECEIVER,ACK,,6,rcv [7..10],individual ACK
+190.96,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+190.96,RECEIVER,ACK,,7,rcv [8..11],individual ACK
+216.64,SENDER,RECV,,4,[5..8] next=8,packet #4 acknowledged
+216.64,SENDER,SEND,0,,[5..8] next=9,packet #8
+216.64,NETWORK,DROP,0,0,,pkt 0: lost in channel
+224.8,SENDER,RECV,,5,[6..9] next=9,packet #5 acknowledged
+224.8,SENDER,SEND,1,,[6..9] next=10,packet #9
+232.96,SENDER,RECV,,6,[7..10] next=10,packet #6 acknowledged
+232.96,SENDER,SEND,2,,[7..10] next=11,packet #10
+241.12,SENDER,RECV,,7,[8..11] next=11,packet #7 acknowledged
+241.12,SENDER,SEND,3,,[8..11] next=12,packet #11
+282.96,RECEIVER,BUFFER,1,,rcv [8..11],packet #9 waits for #8
+282.96,RECEIVER,ACK,,1,rcv [8..11],individual ACK
+291.12,RECEIVER,BUFFER,2,,rcv [8..11],packet #10 waits for #8
+291.12,RECEIVER,ACK,,2,rcv [8..11],individual ACK
+299.28,RECEIVER,BUFFER,3,,rcv [8..11],packet #11 waits for #8
+299.28,RECEIVER,ACK,,3,rcv [8..11],individual ACK
+333.12,SENDER,RECV,,1,[8..11] next=12,packet #9 acknowledged
+341.28,SENDER,RECV,,2,[8..11] next=12,packet #10 acknowledged
+349.44,SENDER,RECV,,3,[8..11] next=12,packet #11 acknowledged
+427.84,SENDER,TIMEOUT,0,,[8..11] next=12,only packet #8 is resent
+427.84,SENDER,RETRANSMIT,0,,[8..11] next=12,packet #8
+486.0,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+486.0,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+486.0,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+486.0,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+486.0,RECEIVER,ACK,,0,rcv [12..15],individual ACK
+536.16,SENDER,RECV,,0,[12..15] next=12,packet #8 acknowledged
+536.16,SENDER,SEND,4,,[12..15] next=13,packet #12
+536.16,SENDER,SEND,5,,[12..15] next=14,packet #13
+536.16,SENDER,SEND,6,,[12..15] next=15,packet #14
+536.16,NETWORK,CORRUPT,6,0,,pkt 6: bit error injected
+536.16,SENDER,SEND,7,,[12..15] next=16,packet #15
+594.32,RECEIVER,DELIVER,4,,,1000 bytes to process on port 80
+594.32,RECEIVER,ACK,,4,rcv [13..16],individual ACK
+602.48,RECEIVER,DELIVER,5,,,1000 bytes to process on port 80
+602.48,RECEIVER,ACK,,5,rcv [14..17],individual ACK
+610.64,RECEIVER,DROP,6,,rcv [14..17],checksum error
+618.8,RECEIVER,BUFFER,7,,rcv [14..17],packet #15 waits for #14
+618.8,RECEIVER,ACK,,7,rcv [14..17],individual ACK
+618.8,NETWORK,CORRUPT,0,7,,ACK 7: bit error injected
+644.48,SENDER,RECV,,4,[13..16] next=16,packet #12 acknowledged
+644.48,SENDER,SEND,0,,[13..16] next=17,packet #16
+652.64,SENDER,RECV,,5,[14..17] next=17,packet #13 acknowledged
+652.64,SENDER,SEND,1,,[14..17] next=18,packet #17
+668.96,SENDER,DROP,,32775,[14..17] next=18,corrupted ACK ignored
+702.64,RECEIVER,BUFFER,0,,rcv [14..17],packet #16 waits for #14
+702.64,RECEIVER,ACK,,0,rcv [14..17],individual ACK
+710.8,RECEIVER,BUFFER,1,,rcv [14..17],packet #17 waits for #14
+710.8,RECEIVER,ACK,,1,rcv [14..17],individual ACK
+747.36,SENDER,TIMEOUT,6,,[14..17] next=18,only packet #14 is resent
+747.36,SENDER,RETRANSMIT,6,,[14..17] next=18,packet #14
+747.36,NETWORK,DROP,6,0,,pkt 6: lost in channel
+747.36,SENDER,TIMEOUT,7,,[14..17] next=18,only packet #15 is resent
+747.36,SENDER,RETRANSMIT,7,,[14..17] next=18,packet #15
+752.8,SENDER,RECV,,0,[14..17] next=18,packet #16 acknowledged
+760.96,SENDER,RECV,,1,[14..17] next=18,packet #17 acknowledged
+813.68,RECEIVER,DROP,7,,rcv [14..17],duplicate of buffered packet
+813.68,RECEIVER,ACK,,7,rcv [14..17],ACK again
+863.84,SENDER,RECV,,7,[14..17] next=18,packet #15 acknowledged
+958.56,SENDER,TIMEOUT,6,,[14..17] next=18,only packet #14 is resent
+958.56,SENDER,RETRANSMIT,6,,[14..17] next=18,packet #14
+1016.72,RECEIVER,DELIVER,6,,,1000 bytes to process on port 80
+1016.72,RECEIVER,DELIVER,7,,,1000 bytes to process on port 80
+1016.72,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+1016.72,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+1016.72,RECEIVER,ACK,,6,rcv [18..21],individual ACK
+1016.72,NETWORK,DROP,0,6,,ACK 6: lost in channel
+1169.76,SENDER,TIMEOUT,6,,[14..17] next=18,only packet #14 is resent
+1169.76,SENDER,RETRANSMIT,6,,[14..17] next=18,packet #14
+1227.92,RECEIVER,DROP,6,,rcv [18..21],duplicate of delivered packet
+1227.92,RECEIVER,ACK,,6,rcv [18..21],ACK again
+1278.08,SENDER,RECV,,6,[18..19] next=18,packet #14 acknowledged
+1278.08,SENDER,SEND,2,,[18..19] next=19,packet #18
+1278.08,SENDER,SEND,3,,[18..19] next=20,packet #19
+1336.24,RECEIVER,DELIVER,2,,,1000 bytes to process on port 80
+1336.24,RECEIVER,ACK,,2,rcv [19..22],individual ACK
+1344.4,RECEIVER,DELIVER,3,,,1000 bytes to process on port 80
+1344.4,RECEIVER,ACK,,3,rcv [20..23],individual ACK
+1386.4,SENDER,RECV,,2,[19..19] next=20,packet #18 acknowledged
+1394.56,SENDER,RECV,,3,done,packet #19 acknowledged

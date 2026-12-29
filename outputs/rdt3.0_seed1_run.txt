@@ -1,0 +1,135 @@
+=== RDT 3.0: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 packet 1/20                                 ------->
+     58.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     58.2                                                         <-------  ACK ack=0 received correctly
+    108.3  RECV ack=0 packet 1/20                                 
+    108.3  SEND seq=1 packet 2/20                                 ------->
+    166.5                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    166.5                                                         <-------  ACK ack=1 received correctly
+    216.6  RECV ack=1 packet 2/20                                 
+    216.6  SEND seq=0 packet 3/20                                 ------->
+    274.8                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    274.8                                                         <-------  ACK ack=0 received correctly
+    325.0  RECV ack=0 packet 3/20                                 
+    325.0  SEND seq=1 packet 4/20                                 ------->
+    383.1                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    383.1                                                         <-------  ACK ack=1 received correctly
+    433.3  RECV ack=1 packet 4/20                                 
+    433.3  SEND seq=0 packet 5/20                                 ------->
+    491.4                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    491.4                                                         <-------  ACK ack=0 received correctly
+    541.6  RECV ack=0 packet 5/20                                 
+    541.6  SEND seq=1 packet 6/20                                 ------->
+    599.8                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    599.8                                                         <-------  ACK ack=1 received correctly
+    649.9  RECV ack=1 packet 6/20                                 
+    649.9  SEND seq=0 packet 7/20                                 ------->
+    708.1                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    708.1                                                         <-------  ACK ack=0 received correctly
+    758.2  RECV ack=0 packet 7/20                                 
+    758.2  SEND seq=1 packet 8/20                                 ------->
+    816.4                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    816.4                                                         <-------  ACK ack=1 received correctly
+    866.6  RECV ack=1 packet 8/20                                 
+    866.6  SEND seq=0 packet 9/20                                 ------->
+    866.6                                                            --X    DROP: pkt 0: lost in channel
+   1041.0  TIMEOUT seq=0 no ACK within 174 ms                     
+   1041.0  RETRANSMIT seq=0 packet 9/20                           ------->
+   1099.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   1099.2                                                         <-------  ACK ack=0 received correctly
+   1149.4  RECV ack=0 packet 9/20                                 
+   1149.4  SEND seq=1 packet 10/20                                ------->
+   1207.5                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   1207.5                                                         <-------  ACK ack=1 received correctly
+   1257.7  RECV ack=1 packet 10/20                                
+   1257.7  SEND seq=0 packet 11/20                                ------->
+   1315.8                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   1315.8                                                         <-------  ACK ack=0 received correctly
+   1366.0  RECV ack=0 packet 11/20                                
+   1366.0  SEND seq=1 packet 12/20                                ------->
+   1424.2                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   1424.2                                                         <-------  ACK ack=1 received correctly
+   1474.3  RECV ack=1 packet 12/20                                
+   1474.3  SEND seq=0 packet 13/20                                ------->
+   1532.5                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   1532.5                                                         <-------  ACK ack=0 received correctly
+   1582.6  RECV ack=0 packet 13/20                                
+   1582.6  SEND seq=1 packet 14/20                                ------->
+   1582.6                                                           ~~!~~   CORRUPT: pkt 1: bit error injected
+   1640.8                                                                   DROP seq=1 [expect 1] checksum error
+   1640.8                                                         <-------  ACK ack=0 duplicate ACK replaces NAK
+   1691.0  RECV ack=0 packet 14/20                                
+   1757.1  TIMEOUT seq=1 no ACK within 174 ms                     
+   1757.1  RETRANSMIT seq=1 packet 14/20                          ------->
+   1815.3                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   1815.3                                                         <-------  ACK ack=1 received correctly
+   1865.4  RECV ack=1 packet 14/20                                
+   1865.4  SEND seq=0 packet 15/20                                ------->
+   1865.4                                                           ~~!~~   CORRUPT: pkt 0: bit error injected
+   1923.6                                                                   DROP seq=0 [expect 0] checksum error
+   1923.6                                                         <-------  ACK ack=1 duplicate ACK replaces NAK
+   1973.8  RECV ack=1 packet 15/20                                
+   2039.9  TIMEOUT seq=0 no ACK within 174 ms                     
+   2039.9  RETRANSMIT seq=0 packet 15/20                          ------->
+   2039.9                                                           ~~!~~   CORRUPT: pkt 0: bit error injected
+   2098.1                                                                   DROP seq=0 [expect 0] checksum error
+   2098.1                                                         <-------  ACK ack=1 duplicate ACK replaces NAK
+   2148.2  RECV ack=1 packet 15/20                                
+   2214.4  TIMEOUT seq=0 no ACK within 174 ms                     
+   2214.4  RETRANSMIT seq=0 packet 15/20                          ------->
+   2272.6                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   2272.6                                                         <-------  ACK ack=0 received correctly
+   2322.7  RECV ack=0 packet 15/20                                
+   2322.7  SEND seq=1 packet 16/20                                ------->
+   2380.9                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   2380.9                                                         <-------  ACK ack=1 received correctly
+   2431.0  RECV ack=1 packet 16/20                                
+   2431.0  SEND seq=0 packet 17/20                                ------->
+   2489.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   2489.2                                                         <-------  ACK ack=0 received correctly
+   2539.4  RECV ack=0 packet 17/20                                
+   2539.4  SEND seq=1 packet 18/20                                ------->
+   2597.5                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   2597.5                                                         <-------  ACK ack=1 received correctly
+   2647.7  RECV ack=1 packet 18/20                                
+   2647.7  SEND seq=0 packet 19/20                                ------->
+   2647.7                                                           ~~!~~   CORRUPT: pkt 0: bit error injected
+   2705.8                                                                   DROP seq=0 [expect 0] checksum error
+   2705.8                                                         <-------  ACK ack=1 duplicate ACK replaces NAK
+   2705.8                                                           ~~!~~   CORRUPT: ACK 1: bit error injected
+   2756.0  RECV ack=9 packet 19/20                                
+   2822.2  TIMEOUT seq=0 no ACK within 174 ms                     
+   2822.2  RETRANSMIT seq=0 packet 19/20                          ------->
+   2880.3                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   2880.3                                                         <-------  ACK ack=0 received correctly
+   2880.3                                                            --X    DROP: ACK 0: lost in channel
+   2996.6  TIMEOUT seq=0 no ACK within 174 ms                     
+   2996.6  RETRANSMIT seq=0 packet 19/20                          ------->
+   3054.8                                                                   DROP seq=0 [expect 1] duplicate discarded
+   3054.8                                                         <-------  ACK ack=0 ACK again for the duplicate
+   3105.0  RECV ack=0 packet 19/20                                
+   3105.0  SEND seq=1 packet 20/20                                ------->
+   3163.1                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   3163.1                                                         <-------  ACK ack=1 received correctly
+   3213.3  RECV ack=1 packet 20/20                                
+
+METRICS
+  Protocol                       : RDT 3.0
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 26
+  Segments delivered             : 20
+  Retransmissions                : 6
+  Control segments sent          : 25
+  Lost / queue drop / corrupted  : 1 / 0 / 4
+  Receiver buffer drops          : 0
+  Loss rate                      : 3.8%
+  Completion time                : 3163.1 ms (simulated)
+  Throughput                     : 50.6 kbit/s
+  Efficiency (useful/sent)       : 76.9%
+  Delivery ratio                 : 100.0%
+  Received data == sent data     : YES

@@ -1,0 +1,129 @@
+=== Selective Repeat: 10.0.0.1:5000 -> 10.0.0.2:80 ===
+Segmentation: 20000 bytes / MSS 1000 = 20 segments
+Channel: loss=10% corrupt=5% ack-loss=10% ack-corrupt=5% delay=50ms jitter=0ms capacity=unlimited seed=1
+
+  time ms  SENDER                                                  NETWORK  RECEIVER
+-----------------------------------------------------------------------------------------------------------------------------
+      0.0  SEND seq=0 [0..3] next=1                               ------->
+      0.0  SEND seq=1 [0..3] next=2                               ------->
+      0.0  SEND seq=2 [0..3] next=3                               ------->
+      0.0  SEND seq=3 [0..3] next=4                               ------->
+     58.2                                                                   DELIVER seq=0 1000 bytes to process on port 80
+     58.2                                                         <-------  ACK ack=0 [rcv [1..4]] individual ACK
+     66.3                                                                   DELIVER seq=1 1000 bytes to process on port 80
+     66.3                                                         <-------  ACK ack=1 [rcv [2..5]] individual ACK
+     74.5                                                                   DELIVER seq=2 1000 bytes to process on port 80
+     74.5                                                         <-------  ACK ack=2 [rcv [3..6]] individual ACK
+     82.6                                                                   DELIVER seq=3 1000 bytes to process on port 80
+     82.6                                                         <-------  ACK ack=3 [rcv [4..7]] individual ACK
+    108.3  RECV ack=0 [1..4] next=4                               
+    108.3  SEND seq=4 [1..4] next=5                               ------->
+    116.5  RECV ack=1 [2..5] next=5                               
+    116.5  SEND seq=5 [2..5] next=6                               ------->
+    124.6  RECV ack=2 [3..6] next=6                               
+    124.6  SEND seq=6 [3..6] next=7                               ------->
+    132.8  RECV ack=3 [4..7] next=7                               
+    132.8  SEND seq=7 [4..7] next=8                               ------->
+    166.5                                                                   DELIVER seq=4 1000 bytes to process on port 80
+    166.5                                                         <-------  ACK ack=4 [rcv [5..8]] individual ACK
+    174.6                                                                   DELIVER seq=5 1000 bytes to process on port 80
+    174.6                                                         <-------  ACK ack=5 [rcv [6..9]] individual ACK
+    182.8                                                                   DELIVER seq=6 1000 bytes to process on port 80
+    182.8                                                         <-------  ACK ack=6 [rcv [7..10]] individual ACK
+    191.0                                                                   DELIVER seq=7 1000 bytes to process on port 80
+    191.0                                                         <-------  ACK ack=7 [rcv [8..11]] individual ACK
+    216.6  RECV ack=4 [5..8] next=8                               
+    216.6  SEND seq=0 [5..8] next=9                               ------->
+    216.6                                                            --X    DROP: pkt 0: lost in channel
+    224.8  RECV ack=5 [6..9] next=9                               
+    224.8  SEND seq=1 [6..9] next=10                              ------->
+    233.0  RECV ack=6 [7..10] next=10                             
+    233.0  SEND seq=2 [7..10] next=11                             ------->
+    241.1  RECV ack=7 [8..11] next=11                             
+    241.1  SEND seq=3 [8..11] next=12                             ------->
+    283.0                                                                   BUFFER seq=1 [rcv [8..11]] packet #9 waits for #8
+    283.0                                                         <-------  ACK ack=1 [rcv [8..11]] individual ACK
+    291.1                                                                   BUFFER seq=2 [rcv [8..11]] packet #10 waits for #8
+    291.1                                                         <-------  ACK ack=2 [rcv [8..11]] individual ACK
+    299.3                                                                   BUFFER seq=3 [rcv [8..11]] packet #11 waits for #8
+    299.3                                                         <-------  ACK ack=3 [rcv [8..11]] individual ACK
+    333.1  RECV ack=1 [8..11] next=12                             
+    341.3  RECV ack=2 [8..11] next=12                             
+    349.4  RECV ack=3 [8..11] next=12                             
+    427.8  TIMEOUT seq=0 only packet #8 is resent                 
+    427.8  RETRANSMIT seq=0 [8..11] next=12                       ------->
+    486.0                                                                   DELIVER seq=0 1000 bytes to process on port 80
+    486.0                                                                   DELIVER seq=1 1000 bytes to process on port 80
+    486.0                                                                   DELIVER seq=2 1000 bytes to process on port 80
+    486.0                                                                   DELIVER seq=3 1000 bytes to process on port 80
+    486.0                                                         <-------  ACK ack=0 [rcv [12..15]] individual ACK
+    536.2  RECV ack=0 [12..15] next=12                            
+    536.2  SEND seq=4 [12..15] next=13                            ------->
+    536.2  SEND seq=5 [12..15] next=14                            ------->
+    536.2  SEND seq=6 [12..15] next=15                            ------->
+    536.2                                                           ~~!~~   CORRUPT: pkt 6: bit error injected
+    536.2  SEND seq=7 [12..15] next=16                            ------->
+    594.3                                                                   DELIVER seq=4 1000 bytes to process on port 80
+    594.3                                                         <-------  ACK ack=4 [rcv [13..16]] individual ACK
+    602.5                                                                   DELIVER seq=5 1000 bytes to process on port 80
+    602.5                                                         <-------  ACK ack=5 [rcv [14..17]] individual ACK
+    610.6                                                                   DROP seq=6 [rcv [14..17]] checksum error
+    618.8                                                                   BUFFER seq=7 [rcv [14..17]] packet #15 waits for #14
+    618.8                                                         <-------  ACK ack=7 [rcv [14..17]] individual ACK
+    618.8                                                           ~~!~~   CORRUPT: ACK 7: bit error injected
+    644.5  RECV ack=4 [13..16] next=16                            
+    644.5  SEND seq=0 [13..16] next=17                            ------->
+    652.6  RECV ack=5 [14..17] next=17                            
+    652.6  SEND seq=1 [14..17] next=18                            ------->
+    669.0  DROP ack=32775 corrupted ACK ignored                   
+    702.6                                                                   BUFFER seq=0 [rcv [14..17]] packet #16 waits for #14
+    702.6                                                         <-------  ACK ack=0 [rcv [14..17]] individual ACK
+    710.8                                                                   BUFFER seq=1 [rcv [14..17]] packet #17 waits for #14
+    710.8                                                         <-------  ACK ack=1 [rcv [14..17]] individual ACK
+    747.4  TIMEOUT seq=6 only packet #14 is resent                
+    747.4  RETRANSMIT seq=6 [14..17] next=18                      ------->
+    747.4                                                            --X    DROP: pkt 6: lost in channel
+    747.4  TIMEOUT seq=7 only packet #15 is resent                
+    747.4  RETRANSMIT seq=7 [14..17] next=18                      ------->
+    752.8  RECV ack=0 [14..17] next=18                            
+    761.0  RECV ack=1 [14..17] next=18                            
+    813.7                                                                   DROP seq=7 [rcv [14..17]] duplicate of buffered packet
+    813.7                                                         <-------  ACK ack=7 [rcv [14..17]] ACK again
+    863.8  RECV ack=7 [14..17] next=18                            
+    958.6  TIMEOUT seq=6 only packet #14 is resent                
+    958.6  RETRANSMIT seq=6 [14..17] next=18                      ------->
+   1016.7                                                                   DELIVER seq=6 1000 bytes to process on port 80
+   1016.7                                                                   DELIVER seq=7 1000 bytes to process on port 80
+   1016.7                                                                   DELIVER seq=0 1000 bytes to process on port 80
+   1016.7                                                                   DELIVER seq=1 1000 bytes to process on port 80
+   1016.7                                                         <-------  ACK ack=6 [rcv [18..21]] individual ACK
+   1016.7                                                            --X    DROP: ACK 6: lost in channel
+   1169.8  TIMEOUT seq=6 only packet #14 is resent                
+   1169.8  RETRANSMIT seq=6 [14..17] next=18                      ------->
+   1227.9                                                                   DROP seq=6 [rcv [18..21]] duplicate of delivered packet
+   1227.9                                                         <-------  ACK ack=6 [rcv [18..21]] ACK again
+   1278.1  RECV ack=6 [18..19] next=18                            
+   1278.1  SEND seq=2 [18..19] next=19                            ------->
+   1278.1  SEND seq=3 [18..19] next=20                            ------->
+   1336.2                                                                   DELIVER seq=2 1000 bytes to process on port 80
+   1336.2                                                         <-------  ACK ack=2 [rcv [19..22]] individual ACK
+   1344.4                                                                   DELIVER seq=3 1000 bytes to process on port 80
+   1344.4                                                         <-------  ACK ack=3 [rcv [20..23]] individual ACK
+   1386.4  RECV ack=2 [19..19] next=20                            
+   1394.6  RECV ack=3 done                                        
+
+METRICS
+  Protocol                       : Selective Repeat
+  Message                        : 20000 bytes in 20 segments
+  Data segments sent             : 25
+  Segments delivered             : 20
+  Retransmissions                : 5
+  Control segments sent          : 22
+  Lost / queue drop / corrupted  : 2 / 0 / 1
+  Receiver buffer drops          : 0
+  Loss rate                      : 8.0%
+  Completion time                : 1344.4 ms (simulated)
+  Throughput                     : 119.0 kbit/s
+  Efficiency (useful/sent)       : 80.0%
+  Delivery ratio                 : 100.0%
+  Received data == sent data     : YES

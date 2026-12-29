@@ -1,0 +1,35 @@
+time,node,action,seq,ack,window,info
+0.0,SENDER,SEND,0,,packet 1/20,wait for ACK of packet 1
+58.16,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+58.16,RECEIVER,ACK,,0,,received correctly
+108.32,SENDER,RECV,,0,packet 1/20,ACK
+108.32,SENDER,SEND,1,,packet 2/20,wait for ACK of packet 2
+166.48,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+166.48,RECEIVER,ACK,,1,,received correctly
+216.64,SENDER,RECV,,1,packet 2/20,ACK
+216.64,SENDER,SEND,0,,packet 3/20,wait for ACK of packet 3
+274.8,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+274.8,RECEIVER,ACK,,0,,received correctly
+324.96,SENDER,RECV,,0,packet 3/20,ACK
+324.96,SENDER,SEND,1,,packet 4/20,wait for ACK of packet 4
+383.12,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+383.12,RECEIVER,ACK,,1,,received correctly
+433.28,SENDER,RECV,,1,packet 4/20,ACK
+433.28,SENDER,SEND,0,,packet 5/20,wait for ACK of packet 5
+491.44,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+491.44,RECEIVER,ACK,,0,,received correctly
+541.6,SENDER,RECV,,0,packet 5/20,ACK
+541.6,SENDER,SEND,1,,packet 6/20,wait for ACK of packet 6
+599.76,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+599.76,RECEIVER,ACK,,1,,received correctly
+649.92,SENDER,RECV,,1,packet 6/20,ACK
+649.92,SENDER,SEND,0,,packet 7/20,wait for ACK of packet 7
+708.08,RECEIVER,DELIVER,0,,,1000 bytes to process on port 80
+708.08,RECEIVER,ACK,,0,,received correctly
+758.24,SENDER,RECV,,0,packet 7/20,ACK
+758.24,SENDER,SEND,1,,packet 8/20,wait for ACK of packet 8
+816.4,RECEIVER,DELIVER,1,,,1000 bytes to process on port 80
+816.4,RECEIVER,ACK,,1,,received correctly
+866.56,SENDER,RECV,,1,packet 8/20,ACK
+866.56,SENDER,SEND,0,,packet 9/20,wait for ACK of packet 9
+866.56,NETWORK,DROP,0,0,,pkt 0: lost in channel
